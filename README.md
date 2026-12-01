@@ -17,6 +17,16 @@ Files stay on the Mac. Only the copy you fetch lands at home.
 ## Try it
 Early builds are unsigned and come from GitHub Actions (download needs a free GitHub account).
 
+### Desktop app (easiest)
+Open the newest green run of the [`app-installers` workflow](../../actions/workflows/app-installers.yml) and download from **Artifacts**: `pigeon-app-windows-x64` (`Pigeon_0.1.0_x64-setup.exe`), `pigeon-app-macos-universal` (`Pigeon_0.1.0_universal.dmg`, Apple Silicon + Intel) or `pigeon-app-linux-x86_64` (`.AppImage` and `.deb`). Check the file against the `SHA256SUMS.txt` next to it. The builds are **not signed**, so expect a warning:
+
+- **Windows:** SmartScreen "Windows protected your PC": **More info**, then **Run anyway**. Installs for your user only, no admin needed.
+- **macOS:** drag Pigeon to Applications. "Pigeon can't be opened because Apple cannot check it for malicious software": right-click Pigeon, **Open**, **Open** (macOS 14 and older), or **System Settings > Privacy & Security > Open Anyway** (macOS 15+), or in Terminal `xattr -dr com.apple.quarantine /Applications/Pigeon.app`.
+- **Linux:** `chmod +x Pigeon_0.1.0_amd64.AppImage` and run it, or `sudo apt install ./Pigeon_0.1.0_amd64.deb`.
+
+Install it on both computers, choose **Share** on the one with the files and **Get** on the other, and pair them with the invite link and 4-word code the app shows. The device key lives in the macOS Keychain, Windows Credential Manager, or (Linux) an owner-only file under `~/.config/pigeon`. **The app and the command-line tools below share one identity** (same key, same pairings), and only one of them can share at a time: quit the app before running `pigeon-agent share`, and stop that before opening the app. Details: [app/README.md](app/README.md#install-unsigned-test-builds).
+
+### Command line
 1. **Download** the latest run of the [`binaries` workflow](../../actions/workflows/binaries.yml):
    `pigeon-macos-universal` for a Mac (Apple Silicon + Intel), `pigeon-windows-x64` for a Windows PC, `pigeon-linux-x86_64` for Linux (static build, any distro). Each comes with a `SHA256SUMS.txt`.
 2. **On the Mac**, unpack and share a folder:
