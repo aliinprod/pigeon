@@ -36,6 +36,20 @@ ignore = [
     { id = "RUSTSEC-2026-0581", reason = "heapless 0.7 via postcard; affected API unused" },
     { id = "RUSTSEC-2026-0582", reason = "heapless 0.7 via postcard; affected API unused" },
     { id = "RUSTSEC-2026-0543", reason = "unmaintained only; transitive via iroh/netwatch" },
+    # RUSTSEC-2026-0620 (curve25519-dalek AVX-512 backend, issued 2026-11-29).
+    # The 5.x copy (iroh, ed25519-dalek) is upgraded to the patched 5.1.0.
+    # This ignore covers only curve25519-dalek 4.1.3 via spake2 =0.4.0
+    # (pairing PAKE), which requires ^4: no patched 4.x exists and spake2 has
+    # no stable release on 5.x (only 0.5.0-pre.0). 4.0.0..=4.1.3 compile the
+    # AVX-512 backend only on a NIGHTLY rustc (build.rs sets cfg(nightly);
+    # backend/mod.rs gates the Avx512 variant on it). Every Pigeon build is
+    # stable (rust-toolchain.toml + workflows), so the backend is not in our
+    # binaries. Guard: .github/scripts/check-build-flags.sh (SEC-43) fails on
+    # a nightly toolchain, AVX-512 / target-cpu flags, a dalek backend cfg,
+    # .cargo/config, or a locked curve25519-dalek that is not 4.1.x or >= 5.1.0.
+    # Remove when spake2 moves to curve25519-dalek >= 5.1 (W-25, R21).
+    # Review: 2026-12-31.
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 via spake2 0.4.0: AVX-512 backend needs nightly; builds are stable-only (SEC-43 guard); 5.x upgraded to 5.1.0" },
 
     # Linux only (x86_64-unknown-linux-gnu). None of these crates is in the
     # Windows or macOS graph (`cargo tree --target ... -i <crate>` is empty),
