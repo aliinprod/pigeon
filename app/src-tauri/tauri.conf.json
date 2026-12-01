@@ -1,7 +1,7 @@
 {
   "productName": "Pigeon",
   "version": "0.1.0",
-  "identifier": "dev.pigeon.app",
+  "identifier": "app.flypigeon.pigeon",
   "build": {
     "frontendDist": "../ui"
   },
@@ -24,7 +24,36 @@
     }
   },
   "bundle": {
-    "active": false,
-    "icon": ["icons/icon.png", "icons/icon.ico"]
+    "active": true,
+    "targets": ["nsis", "app", "dmg", "appimage", "deb"],
+    "publisher": "Pigeon",
+    "copyright": "MIT OR Apache-2.0",
+    "category": "Utility",
+    "shortDescription": "Get files from your other computer, with no open ports.",
+    "longDescription": "Pigeon gets files from your other computer over an end-to-end encrypted connection. Both computers connect outward; neither listens for incoming connections.",
+    "homepage": "https://flypigeon.pages.dev",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-"
+    },
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": false
+      }
+    }
   }
 }

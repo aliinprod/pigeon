@@ -255,8 +255,19 @@ fn tray(app: &tauri::App) -> tauri::Result<()> {
     let quit = MenuItem::with_id(app, "quit", "Quit Pigeon", true, None::<&str>)?;
     let sep = PredefinedMenuItem::separator(app)?;
     let menu = Menu::with_items(app, &[&status, &sep, &open, &quit])?;
-    let tray = TrayIconBuilder::with_id("main")
-        .icon(Image::from_bytes(include_bytes!("../icons/tray.png"))?)
+    // macOS: a black + alpha template that the menu bar tints for light and
+    // dark. Windows: the pigeon on a small Paper tile, so it stays visible on
+    // a dark taskbar (a bare black bird does not).
+    #[cfg(target_os = "macos")]
+    let builder = TrayIconBuilder::with_id("main")
+        .icon(Image::from_bytes(include_bytes!(
+            "../icons/tray-template.png"
+        ))?)
+        .icon_as_template(true);
+    #[cfg(not(target_os = "macos"))]
+    let builder = TrayIconBuilder::with_id("main")
+        .icon(Image::from_bytes(include_bytes!("../icons/tray.png"))?);
+    let tray = builder
         .tooltip("Pigeon")
         .menu(&menu)
         .show_menu_on_left_click(false)
