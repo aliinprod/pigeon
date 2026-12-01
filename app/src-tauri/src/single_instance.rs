@@ -1,4 +1,4 @@
-//! Guard for `tauri-plugin-single-instance` on macOS (SEC-43, THREAT_MODEL
+//! Guard for `tauri-plugin-single-instance` on macOS (SEC-44, THREAT_MODEL
 //! TH-40, Warden review of PR #22).
 //!
 //! On macOS the plugin (=2.5.5, no `semver` feature) uses a Unix socket at a
