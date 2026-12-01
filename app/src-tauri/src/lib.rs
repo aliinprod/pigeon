@@ -35,6 +35,8 @@ use pigeon_core::{
 };
 use serde::{Deserialize, Serialize};
 
+pub mod single_instance;
+
 /// The app's list of shared folders (not secret: names and local paths).
 pub const SHARES_FILE: &str = "app-shares.json";
 /// Same file and format as `pigeon-agent` (W-5), so an invite spent in one
