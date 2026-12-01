@@ -11,9 +11,7 @@ name: app-installers
 
 on:
   push:
-    # TEMPORARY (removed before review): workflow_dispatch only works once the
-    # file is on main, so this branch triggers the first test run by push.
-    branches: [main, app-installers]
+    branches: [main]
     paths:
       - "app/**"
       - "crates/**"
