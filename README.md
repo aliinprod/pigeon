@@ -18,7 +18,7 @@ Files stay on the Mac. Only the copy you fetch lands at home.
 Early builds are unsigned and come from GitHub Actions (download needs a free GitHub account).
 
 ### Desktop app (easiest)
-Open the newest green run of the [`app-installers` workflow](../../actions/workflows/app-installers.yml) and download from **Artifacts**: `pigeon-app-windows-x64` (`Pigeon_0.1.0_x64-setup.exe`), `pigeon-app-macos-universal` (`Pigeon_0.1.0_universal.dmg`, Apple Silicon + Intel) or `pigeon-app-linux-x86_64` (`.AppImage` and `.deb`). Check the file against the `SHA256SUMS.txt` next to it. The builds are **not signed**, so expect a warning:
+Open the newest green run of the [`app-installers` workflow](../../actions/workflows/app-installers.yml) and download from **Artifacts**: **pigeon-app-windows-x64** (`Pigeon_0.1.0_x64-setup.exe`), **pigeon-app-macos-universal** (`Pigeon_0.1.0_universal.dmg`, Apple Silicon + Intel) or **pigeon-app-linux-x86_64** (`.AppImage` and `.deb`). Check the file against the `SHA256SUMS.txt` next to it. The builds are **not signed**, so expect a warning:
 
 - **Windows:** SmartScreen "Windows protected your PC": **More info**, then **Run anyway**. Installs for your user only, no admin needed.
 - **macOS:** drag Pigeon to Applications. "Pigeon can't be opened because Apple cannot check it for malicious software": right-click Pigeon, **Open**, **Open** (macOS 14 and older), or **System Settings > Privacy & Security > Open Anyway** (macOS 15+), or in Terminal `xattr -dr com.apple.quarantine /Applications/Pigeon.app`.
