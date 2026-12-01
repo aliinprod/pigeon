@@ -298,7 +298,7 @@ fn main() {
     let context = tauri::generate_context!();
     let mut builder = tauri::Builder::default();
     // macOS: the plugin's socket is in the shared /tmp; if another user holds
-    // that path, skip the plugin instead of handing them our launch (SEC-43).
+    // that path, skip the plugin instead of handing them our launch (SEC-44).
     // `share.lock` still keeps a second copy from sharing.
     let guarded = pigeon_app::single_instance::plugin_is_safe(&context.config().identifier);
     if !guarded {
