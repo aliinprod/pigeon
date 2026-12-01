@@ -295,8 +295,18 @@ fn tray(app: &tauri::App) -> tauri::Result<()> {
 }
 
 fn main() {
+    let context = tauri::generate_context!();
     let mut builder = tauri::Builder::default();
-    if single_instance() {
+    // macOS: the plugin's socket is in the shared /tmp; if another user holds
+    // that path, skip the plugin instead of handing them our launch (SEC-43).
+    // `share.lock` still keeps a second copy from sharing.
+    let guarded = pigeon_app::single_instance::plugin_is_safe(&context.config().identifier);
+    if !guarded {
+        eprintln!(
+            "Pigeon: the single-instance socket path belongs to someone else;              starting without single-instance."
+        );
+    }
+    if single_instance() && guarded {
         // Registered first, so a second launch exits before it opens a
         // window or touches the config dir. The callback only shows the
         // running window; the second launch's arguments and cwd are ignored.
@@ -364,7 +374,7 @@ fn main() {
             forget_computer,
             rename_computer,
         ])
-        .build(tauri::generate_context!())
+        .build(context)
         .expect("could not start the Pigeon window");
     app.run(|handle, event| {
         if let tauri::RunEvent::Exit = event {

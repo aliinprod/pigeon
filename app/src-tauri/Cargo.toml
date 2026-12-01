@@ -38,11 +38,17 @@ tauri-plugin-opener = "=2.7.2"
 # Launching Pigeon again focuses the running window (M2, W-22). No JS API
 # and no permission: it only calls our Rust callback. Windows: a named mutex
 # and a message-only window; macOS: a Unix socket in /tmp (local IPC, not a
-# network port); Linux: a D-Bus name.
+# network port; guarded against another user's squat, SEC-43,
+# src/single_instance.rs); Linux: a D-Bus name. A bump needs Warden review.
 tauri-plugin-single-instance = "=2.5.5"
 
 # Tray / menu bar icon on Windows and macOS only. Linux is window-only for
 # now (stock GNOME has no tray), so it needs no appindicator library.
+# geteuid for the single-instance socket guard (SEC-43); already in the lock
+# through tokio.
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "=0.2.191"
+
 [target.'cfg(not(target_os = "linux"))'.dependencies]
 tauri = { version = "=2.12.5", features = ["image-png", "tray-icon"] }
 
