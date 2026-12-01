@@ -8,8 +8,70 @@ Design: [`design/`](design/README.md) (v2, approved).
 app/
   ui/          plain HTML + CSS + JS, no build step, no npm, no network
   src-tauri/   Rust: lib.rs = backend (no Tauri), main.rs = window, tray, IPC
+    icons/     app + tray icons, made from brand/logo.webp by make-icons.py
   screenshots/ Windows 11, light + dark, real data (see below)
 ```
+
+## Install (unsigned test builds)
+
+The [`app-installers` workflow](../../../actions/workflows/app-installers.yml)
+builds the installers on every push to `main` that touches `app/` or
+`crates/` (and on demand). Open the newest green run, scroll to
+**Artifacts** (a free GitHub account is needed to download) and pick:
+
+| Artifact | File inside | For |
+|---|---|---|
+| `pigeon-app-windows-x64` | `Pigeon_0.1.0_x64-setup.exe` | Windows 10 / 11, 64-bit |
+| `pigeon-app-macos-universal` | `Pigeon_0.1.0_universal.dmg` | macOS 11+, Apple Silicon and Intel |
+| `pigeon-app-linux-x86_64` | `Pigeon_0.1.0_amd64.AppImage`, `Pigeon_0.1.0_amd64.deb` | 64-bit Linux (glibc 2.35+, e.g. Ubuntu 22.04+) |
+
+Each artifact has a `SHA256SUMS.txt`. Check it before you run anything:
+`sha256sum -c SHA256SUMS.txt` (Linux), `shasum -a 256 -c SHA256SUMS.txt`
+(macOS), `Get-FileHash .\Pigeon_0.1.0_x64-setup.exe` (Windows, compare by eye).
+Artifacts expire after 30 days; these are test builds, not releases.
+
+**These builds are not signed** (no paid Apple or Microsoft certificate yet),
+so your OS warns you. That is expected; it does not mean the file was changed
+(the SHA-256 check is what tells you that).
+
+- **Windows.** Run the `-setup.exe`. SmartScreen says *"Windows protected
+  your PC"*: click **More info**, then **Run anyway**. It installs for your
+  user only (no admin prompt) into `%LOCALAPPDATA%\Pigeon` and adds a Start
+  menu entry. Uninstall from **Settings > Apps**. WebView2 is part of
+  Windows 10/11; if it is missing, the installer fetches it from Microsoft.
+- **macOS.** Open the `.dmg` and drag **Pigeon** to **Applications**. The
+  first launch says *"Pigeon can't be opened because Apple cannot check it
+  for malicious software"* (macOS 15 words it *"Apple could not verify
+  Pigeon is free of malware"*). Either right-click (Control-click) Pigeon in
+  Applications, choose **Open**, then **Open** again (macOS 14 and older); or
+  open **System Settings > Privacy & Security**, scroll down and click **Open
+  Anyway** (macOS 15+); or, in Terminal:
+  ```sh
+  xattr -dr com.apple.quarantine /Applications/Pigeon.app
+  ```
+  The app is ad-hoc signed (so Apple Silicon runs it) but not notarized.
+  Uninstall: drag Pigeon from Applications to the Bin.
+- **Linux.** AppImage: `chmod +x Pigeon_0.1.0_amd64.AppImage` (downloads
+  lose the executable bit), then run it. Debian / Ubuntu:
+  `sudo apt install ./Pigeon_0.1.0_amd64.deb` (pulls in WebKitGTK), then start
+  Pigeon from the app menu; remove with `sudo apt remove pigeon`. Linux has no
+  tray icon yet: closing the window quits Pigeon.
+
+**Where your key lives.** The first start makes this computer's device key:
+macOS login Keychain (service `Pigeon`, account `device-key`), Windows
+Credential Manager (generic credential `Pigeon/device-key`), Linux an owner-only file under `~/.config/pigeon/secrets`
+(no OS keystore there yet; keep the disk encrypted). Settings and pairings are
+in `~/Library/Application Support/Pigeon`, `%APPDATA%\Pigeon` or
+`~/.config/pigeon`. Uninstalling the app leaves both, so a reinstall keeps
+your pairings; to start over, delete that folder and the key entry.
+
+**The app and the command line share one identity.** `pigeon-agent` / `pigeon`
+and the app use the same config folder and the same key, so the app sees the
+pairings and shared folders you made on the command line and vice versa. Do
+not run `pigeon-agent share` while the app is open: only one program can share
+for a computer at a time (both take `share.lock`; the second one says so and
+stops). Quit the app (tray / menu bar: **Quit Pigeon**) before you use
+`pigeon-agent share`, and stop `pigeon-agent share` before you open the app.
 
 ## One endpoint for both roles (R14)
 
@@ -105,7 +167,8 @@ not `@tauri-apps/api`.
 
 Activity log, search across all folders (Browse filters the current folder),
 offline name cache, pause sharing, change download folder, keep awake, open at
-login, OS notifications, QR, installers / signing, bundled brand fonts,
+login, OS notifications, QR, code signing / notarization, auto-update,
+Linux tray, bundled brand fonts,
 cancel of a running transfer, the relay tip.
 
 ## Screenshots
