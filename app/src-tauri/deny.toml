@@ -62,6 +62,11 @@ ignore = [
     # glib 0.18.5: VariantStrIter iterators are unsound. Pigeon never touches
     # GVariant; it is reached only through gtk/webkit2gtk 0.18, pinned by
     # Tauri 2. Fixed in glib 0.20, which Tauri's Linux stack cannot use yet.
+    # Checked 2026-12-02 (GitHub Dependabot alert #1, GHSA-wrw7-89jp-8q8g):
+    # no crate in the locked Linux graph (gtk, gio, webkit2gtk, soup3, muda,
+    # tao, wry, rfd, tray-icon, libappindicator, tauri) calls str_iter /
+    # VariantStrIter; only glib itself mentions it. Linux AppImage/deb are
+    # built by app-installers.yml as CI test artifacts, not released.
     { id = "RUSTSEC-2024-0429", reason = "Linux only; glib 0.18 via Tauri's gtk stack; VariantStrIter unused" },
     # zvariant / zbus_names / zvariant_derive 5.x: unmaintained as standalone
     # crates (merged into zbus 6), not vulnerable. Via zbus 5 in
