@@ -78,6 +78,25 @@ jobs:
       - name: cargo deny check (app/src-tauri/deny.toml)
         run: cargo deny --locked check
 
+  # promo/ (Remotion, npm) is build-time tooling, not shipped, but it runs on
+  # the owner's machine. Audit the lockfile only: no install, no scripts run.
+  # Transitive fixes are exact pins under "overrides" in promo/package.json.
+  npm-audit-promo:
+    name: npm audit, promo (lockfile only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: promo
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: npm audit --package-lock-only
+        run: |
+          npm --version
+          npm audit --package-lock-only --audit-level=low
+
   gitleaks:
     name: secret scan (gitleaks)
     runs-on: ubuntu-latest
