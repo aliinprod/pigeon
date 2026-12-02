@@ -6,6 +6,46 @@ All sources were read on 2026-12-02 unless stated otherwise. Numbers marked **(e
 
 ---
 
+## Is this a good idea, and is there real demand? (plain answer for the owner)
+
+**Short answer:** Yes, people really do need to move files between their own computers. Millions use free tools for it every month. Far fewer people are looking for exactly what Pigeon does (going back later and taking a file from your other computer without having sent it first), and that narrower need is still **unproven**. Pigeon is a sensible thing to build and can win a few hundred to a few thousand real users. It is not yet proven that people will come back every week, and nothing yet shows people would pay. **Confidence: medium** that we can gather users. **Low** that we can earn money from them, until the test below says otherwise.
+
+### Evidence that the need is real
+
+| Signal | Number | Source (read 2026-12-02) |
+|---|---|---|
+| LocalSend (free file sending on the same Wi-Fi) | 101,932 GitHub stars; 1,000,000+ Google Play installs (4.2★, 9,865 ratings); the developer claims 8M+ downloads | [GitHub](https://github.com/localsend/localsend); [AndroidRank](https://www.androidrank.org/application/localsend_transfer_files/org.localsend.localsend_app); [App Store](https://apps.apple.com/app/id1661733229) |
+| Hacker News keeps upvoting "move a file from one computer to another" tools | LocalSend 923 points / 275 comments (2026-04-28); Magic Wormhole 816 / 255 (2024-08-17), 744 / 179 (2017-06-27); Syncthing 623 / 184 (2014-05-12); "Taildrop was kind of easy" 338 / 123 (2021-06-12) | [HN 47933208](https://news.ycombinator.com/item?id=47933208), [HN 41275920](https://news.ycombinator.com/item?id=41275920), [HN 14649727](https://news.ycombinator.com/item?id=14649727), [HN 7734114](https://news.ycombinator.com/item?id=7734114), [HN 27480281](https://news.ycombinator.com/item?id=27480281) |
+| Ask HN threads asking for exactly this | "Ask HN: How to easily transfer files between devices" 24 points / 41 comments (2019-11-19); "Ask HN: 'lofi' File Share for personal, team usage" 20 / 25 (2022-09-03) | [HN 21575869](https://news.ycombinator.com/item?id=21575869), [HN 32704774](https://news.ycombinator.com/item?id=32704774) |
+| Q&A pages people keep reading | "Using scp to copy files from remote to home machine": 305,127 views; "How to better copy&paste big files over RDP": 117,192 views; "Download a file over an active SSH session": 154,621 views | [Ask Ubuntu](https://askubuntu.com/questions/329370/using-scp-to-copy-files-from-remote-to-home-machine), [Super User](https://superuser.com/questions/429524/how-to-better-copypaste-big-files-over-rdp), [Ask Ubuntu](https://askubuntu.com/questions/13382/download-a-file-over-an-active-ssh-session) (Stack Exchange API) |
+| Forum question that is exactly Pigeon's use case | "Fastest way to access work files at home?" (ZeroTier forum; reply counts not captured) | [discuss.zerotier.com](https://discuss.zerotier.com/t/fastest-way-to-access-work-files-at-home/11055) |
+| Search volume (US, Google Ads data) | "transfer files from mac to pc" 390/mo and 10 close variants at 50–390/mo each (sum ≈ 2,000/mo, est.), CPC USD 11.27 (updated 2026-10-27); "mac transfer large files" 500/mo; "remote access software" 12,100/mo | [seodata.dev: transfer files from mac to pc](https://www.seodata.dev/keyword/transfer-files-from-mac-to-pc), [seodata.dev: mac transfer large files](https://www.seodata.dev/keyword/mac-transfer-large-files) |
+| Behaviour already happens | 30% (Venn, 2026) to 64% weekly (Intermedia, 2017) of employees move work files to personal email | see §1.1 |
+| People pay for nearby solutions | Resilio Home Pro ~USD 59.99 one-time; AnyDesk Solo ~USD 23–29/mo; Feem ~USD 9.99/yr | see §1.2 |
+
+### The strongest evidence against
+
+| Counter-signal | Source |
+|---|---|
+| **A tool on the same technology barely registered on HN.** AltSendme (built on iroh, free, open source) got 2 points / 0 comments on its Show HN (2025-10-31) and 18 / 6 on a later post. The iroh team's own `sendme` got 13 points. A good engine is not enough. | [HN 45772034](https://news.ycombinator.com/item?id=45772034), [HN 46032371](https://news.ycombinator.com/item?id=46032371), [HN 38721864](https://news.ycombinator.com/item?id=38721864) |
+| **"Just use X" is the default reply.** On the Magic Wormhole thread, the first answer pointed to Taildrop. Another said they use Tailscale everywhere and still use wormhole. Elsewhere: "Too many moving parts, just use syncthing". | [HN 41276519](https://news.ycombinator.com/item?id=41276519), [HN 41276638](https://news.ycombinator.com/item?id=41276638), [HN 43858047](https://news.ycombinator.com/item?id=43858047) |
+| **Work devices are locked down.** An HN commenter could not move files from a work iPhone: "Airdrop is disabled (by policy)". Guides tell people to get "the blessing of IT support" before remote access. | [HN 41276544](https://news.ycombinator.com/item?id=41276544); [NordVPN guide](https://nordvpn.com/blog/how-to-access-work-computer-from-home/) |
+| **The exact phrase people search for is small.** Searches are a few hundred a month per phrase, about moving files Mac↔PC in general (mostly the same room), not about fetching remotely. Searches for remote access go to remote-desktop products. | seodata.dev above |
+| **Free tools already won the habit.** Telegram Saved Messages (2 GB free), Google Drive, Tailscale (free, unlimited devices). | §1.2 |
+| **Pigeon's own numbers so far:** 0 stars, 2 downloads per installer. | GitHub API |
+
+**What this means:** "moving files between computers" is a big, crowded, free category. Pigeon's slice ("take a file from my other computer later, safely, with no setup") is real but small, and is mostly found by technical people. Strangers bring in users when the product is easy to try and obviously different. AltSendme shows the same technology with an ordinary pitch gets ignored.
+
+### One cheap experiment for the next 2 weeks: the "second fetch" test
+
+- **What:** recruit 20 real people (not friends doing a favour) who own two computers. Use one X post, one r/macapps or r/selfhosted post and one Uzbek tech Telegram post, each with a 60-second demo and a GitHub Releases link. Ask them to install Pigeon on both machines and say "paired" in a single GitHub Discussion. One week later, ask in the same Discussion: "Did you use Pigeon again this week without us reminding you?"
+- **Cost:** USD 0. About 6 hours of owner time (the owner posts). Atlas and Compass draft the posts and the Discussion.
+- **Pass (real demand):** at least 20 people pair within 10 days, **and** at least 8 of them (40%) report a second fetch they did on their own.
+- **Fail (no real pull):** fewer than 10 people pair, or fewer than 4 come back. Then narrow the pitch, or treat Pigeon as a portfolio and open-source project instead of a business.
+- **Why this test:** stars and downloads measure curiosity. Coming back on your own measures need, and need is the only thing that later turns into users who pay.
+
+---
+
 ## 0. Summary
 
 **Verdict:** Pigeon is not a venture-scale startup today and should not try to be one. It can become (a) a respected open-source tool with sponsorship, and possibly (b) a small bootstrapped product with a paid "Pro" tier built around a fast hosted relay and a phone/browser client. Both depend on one unproven thing: whether people actually come back weekly to fetch files from their other computer.
@@ -283,3 +323,6 @@ Tags: **[free]**, **[money]** (needs spending), **[owner]** (needs owner decisio
 - Real conversion of Show HN / Product Hunt for a tool like this; published numbers are anecdotes or a small study on AI tools.
 - iroh mobile support suitable for a Pigeon phone app.
 - LocalSend's sponsorship income (only sponsor counts are public).
+- Reddit threads: Reddit blocks both the search tool and its public API from this environment, so the demand section uses no Reddit evidence. The owner can search r/macapps, r/selfhosted and r/sysadmin by hand for "access work files from home".
+- Search volumes for "send files to myself", "access files remotely" and "remote file access" (no data page found). Volumes are US Google Ads figures from one third-party site, not Google Keyword Planner.
+- Google Play install figures for LocalSend disagree between trackers (1M+ vs ~6.5M). The 1M+ figure is used.
