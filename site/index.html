@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pigeon: your files know the way home</title>
-  <meta name="description" content="Download the Pigeon beta for macOS, Windows and Linux. Fetch files from your work computer while you're at home. No VPN, no open ports, no cloud copy. Free and open source.">
+  <title>Pigeon: get any file from your other computer</title>
+  <meta name="description" content="Get any file from your other computer. No cloud, no VPN, no sending it to yourself first. Free, open source beta for macOS, Windows and Linux. No account.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
 
@@ -13,18 +13,17 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Pigeon">
   <meta property="og:url" content="https://flypigeon.pages.dev/">
-  <meta property="og:title" content="Pigeon: your files know the way home">
-  <meta property="og:description" content="Download the beta for macOS, Windows and Linux. Fetch files from your work computer at home. No VPN, no open ports, no cloud copy.">
+  <meta property="og:title" content="Pigeon: get any file from your other computer">
+  <meta property="og:description" content="No cloud. No VPN. No sending it to yourself first. Free, open source beta for macOS, Windows and Linux.">
   <meta property="og:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pigeon logo, a white geometric pigeon on black, with the line: Your files know the way home. Early beta for macOS, Windows and Linux.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pigeon: your files know the way home">
-  <meta name="twitter:description" content="Download the beta for macOS, Windows and Linux. Fetch files from your work computer at home. No VPN, no open ports, no cloud copy.">
+  <meta name="twitter:title" content="Pigeon: get any file from your other computer">
+  <meta name="twitter:description" content="No cloud. No VPN. No sending it to yourself first. Free, open source beta for macOS, Windows and Linux.">
   <meta name="twitter:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta name="twitter:site" content="@aliinprod">
-
 
   <link rel="alternate" hreflang="en" href="https://flypigeon.pages.dev/">
   <link rel="alternate" hreflang="uz" href="https://flypigeon.pages.dev/uz/">
@@ -60,51 +59,216 @@
   </header>
 
   <main id="main">
+    <!-- 1. Hero -->
     <section class="hero" aria-labelledby="headline">
-      <span class="logo logo--hero"><img src="assets/logo.webp" alt="Pigeon logo: a geometric pigeon in flight"></span>
-      <h1 id="headline">Your files know the way home.</h1>
-      <p class="lede">Fetch files from your work computer while you're at home. No VPN, no open ports, no cloud copy.</p>
-      <p class="dl-label" id="dl-label">Download the beta</p>
+      <figure class="flight" role="img" aria-label="A pigeon flies a file from your other computer to the one in front of you.">
+        <svg class="flight-art" viewBox="0 0 560 162" aria-hidden="true" focusable="false">
+          <!-- Other computer: a laptop -->
+          <rect class="dev" x="30" y="52" width="104" height="66" rx="6"/>
+          <path class="dev" d="M14 126h136l-8 10H22z"/>
+          <rect class="file" x="70" y="72" width="24" height="30" rx="3"/>
+          <!-- The way home -->
+          <path class="arc" d="M120 70 Q280 -20 440 70"/>
+          <!-- You: a desktop -->
+          <rect class="dev" x="420" y="44" width="124" height="80" rx="6"/>
+          <path class="dev" d="M470 124v12M452 138h56"/>
+          <rect class="file file--arrive" x="470" y="69" width="24" height="30" rx="3"/>
+          <text class="cap" x="82" y="158" text-anchor="middle">other computer</text>
+          <text class="cap" x="482" y="158" text-anchor="middle">you</text>
+        </svg>
+        <span class="flight-track" aria-hidden="true">
+          <span class="flight-x"><span class="flight-y"><span class="bird">
+            <span class="logo"><img src="assets/logo.webp" alt=""></span>
+          </span></span></span>
+        </span>
+      </figure>
+
+      <h1 id="headline">Get any file from your other computer.</h1>
+      <p class="lede">No cloud. No VPN. No sending it to yourself first.</p>
+
+      <p class="dl-label" id="dl-label">Download free beta</p>
       <div class="actions actions--os" role="group" aria-labelledby="dl-label">
         <a class="btn btn--primary" href="download/index.html#macos">macOS</a>
         <a class="btn btn--primary" href="download/index.html#windows">Windows</a>
         <a class="btn btn--primary" href="download/index.html#linux">Linux</a>
       </div>
-      <p class="fine">Early beta · unsigned builds · free. <a href="download/index.html">What to expect</a></p>
+      <a class="see-how" href="#how">See how it works <span aria-hidden="true">↓</span></a>
+      <p class="fine">Free · open source · no account. Early beta, unsigned builds. <a href="download/index.html">What to expect</a></p>
     </section>
 
+    <!-- 2. The problem -->
+    <section class="block problem" aria-labelledby="problem-title">
+      <h2 class="kicker">The problem</h2>
+      <p class="statement" id="problem-title">You left the file on the other computer.</p>
+      <ul class="pains">
+        <li>So you send it to yourself on Telegram, and Saved Messages turns into a junk drawer.</li>
+        <li>Or you email it to yourself, and the attachment is too big.</li>
+        <li>Or you forgot to send it at all, and now you wait until tomorrow.</li>
+      </ul>
+      <p class="answer">With Pigeon you don't send anything ahead of time. You just go and get it.</p>
+    </section>
+
+    <!-- 3. Why Pigeon -->
+    <section class="block" id="why" aria-labelledby="why-title">
+      <h2 id="why-title" class="kicker">Why Pigeon</h2>
+      <ul class="why">
+        <li>
+          <h3>Nothing to send ahead of time.</h3>
+          <p>Forgot it? Doesn't matter. Open Pigeon, find the file on your other computer, press Get.</p>
+        </li>
+        <li>
+          <h3>No file size limit.</h3>
+          <p>Pigeon doesn't set one. On the direct path a big video goes the same way as a PDF.</p>
+        </li>
+        <li>
+          <h3>No account, no sign-up.</h3>
+          <p>No email, no password. Your computers know each other by their own keys.</p>
+        </li>
+        <li>
+          <h3>No cloud copy.</h3>
+          <p>Your files stay on your computer. Only the file you ask for travels, encrypted end to end.</p>
+        </li>
+        <li>
+          <h3>Works across any network.</h3>
+          <p>Home, office, café, phone hotspot. No router setup, no open ports, no VPN.</p>
+        </li>
+        <li>
+          <h3>Free and open source.</h3>
+          <p>MIT or Apache 2.0. Read the code on <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>, or build it yourself.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. Real numbers -->
+    <section class="block" id="numbers" aria-labelledby="numbers-title">
+      <h2 id="numbers-title" class="kicker">Real numbers</h2>
+      <ul class="stats">
+        <li>
+          <p class="stat"><span class="stat-big">50&nbsp;MiB in 2.44&nbsp;s</span></p>
+          <p>Office Mac to home PC, two different networks, direct. 21.5 MB/s, SHA&#8209;256 match. Measured 23&nbsp;Nov&nbsp;2026.</p>
+        </li>
+        <li>
+          <p class="stat"><span class="stat-big">4 words</span></p>
+          <p>To pair two computers, once. After that, no codes and no links. Tested both ways, office Mac and home PC.</p>
+        </li>
+        <li>
+          <p class="stat"><span class="stat-big">1 key</span></p>
+          <p>Per computer. Each paired device has its own, so you can revoke one without touching the others.</p>
+        </li>
+      </ul>
+      <p class="honest"><span class="dot" aria-hidden="true"></span>The weak spot: if a strict firewall blocks the direct path, files go through a free public relay, and that is slow, about 0.05&nbsp;MB/s in our tests.</p>
+    </section>
+
+    <!-- 5. Comparison -->
+    <section class="block" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title" class="kicker">Pigeon and what you use now</h2>
+      <p class="section-lede">An honest look. Most of these tools are great at their own job. Here is how they do at this one: getting a file from your other computer.</p>
+      <p class="scroll-hint" aria-hidden="true">Swipe the table to see every tool →</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table class="compare">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col" class="us">Pigeon</th>
+              <th scope="col">Send to yourself <span>Telegram, email</span></th>
+              <th scope="col">Cloud drive <span>Drive, Dropbox</span></th>
+              <th scope="col">Tailscale <span>or another VPN</span></th>
+              <th scope="col">Syncthing</th>
+              <th scope="col">AirDrop <span>LocalSend</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Get a file you didn't send first</th>
+              <td class="us">Yes</td>
+              <td>No, you send it first</td>
+              <td>Only if that folder already syncs</td>
+              <td>Yes, once file sharing (SMB or SSH) is set up</td>
+              <td>Yes, if that folder is synced</td>
+              <td>No, someone sends it from the other computer</td>
+            </tr>
+            <tr>
+              <th scope="row">File size limit</th>
+              <td class="us">None set by Pigeon</td>
+              <td>Telegram 2&nbsp;GB a file (4&nbsp;GB Premium). Email about 20–25&nbsp;MB</td>
+              <td>Your storage plan</td>
+              <td>None</td>
+              <td>None, but the whole folder is copied</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <th scope="row">Account needed</th>
+              <td class="us">No</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">Copy in someone's cloud</th>
+              <td class="us">No</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>No</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">Works across networks</th>
+              <td class="us">Yes, no router setup</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>No, same Wi&#8209;Fi or nearby</td>
+            </tr>
+            <tr>
+              <th scope="row">Works while the other computer is off</th>
+              <td class="us">No, it must be on</td>
+              <td>Yes</td>
+              <td>Yes, if it synced before</td>
+              <td>No</td>
+              <td>Yes, a copy is already there</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">Setup</th>
+              <td class="us">Install on both, type 4 words</td>
+              <td>None, if you already use it</td>
+              <td>Install, sign in, wait for the upload</td>
+              <td>Install and sign in on both, then set up file sharing</td>
+              <td>Install on both, swap device IDs, pick folders, wait for the first sync</td>
+              <td>None for AirDrop (Apple only). Install for LocalSend</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="better">
+        <h3>Where the others are better</h3>
+        <ul>
+          <li><strong>Telegram, email, cloud drives:</strong> work when your other computer is off, on your phone too, and fast on any network.</li>
+          <li><strong>Tailscale:</strong> full access to your other computer, not just files (any app, SSH, remote desktop). Signed apps and years of use behind it.</li>
+          <li><strong>Syncthing:</strong> keeps whole folders the same on both computers, all the time, and you have the copy even offline.</li>
+          <li><strong>AirDrop, LocalSend:</strong> nothing to pair, fastest when both devices are in the same room, phones included.</li>
+          <li><strong>Pigeon today:</strong> no phone app yet, unsigned beta builds, and slow when a firewall forces the free relay.</li>
+        </ul>
+        <p class="src">Checked on 2 Dec 2026 against each product's public pages and docs. Telegram limits from <a href="https://telegram.org/blog/700-million-and-premium" rel="noopener">telegram.org</a>. Spotted a mistake? <a href="https://github.com/aliinprod/pigeon/issues" rel="noopener">Tell us</a>.</p>
+      </div>
+    </section>
+
+    <!-- 6. How it works (real app) -->
     <section class="block" id="how" aria-labelledby="how-title">
       <h2 id="how-title" class="kicker">How it works</h2>
-      <ol class="steps">
-        <li>
-          <span class="num" aria-hidden="true">01</span>
-          <h3>Share a folder at work</h3>
-          <p>Pigeon runs on your work computer and shares only the folders you pick. Read&#8209;only.</p>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">02</span>
-          <h3>Ask from home</h3>
-          <p>Pigeon on your home computer lists those folders and asks for the file you need.</p>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">03</span>
-          <h3>It flies straight to you</h3>
-          <p>The two connect directly, encrypted end to end. If a firewall blocks that, a relay forwards bytes it cannot read.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="block" id="app" aria-labelledby="app-title">
-      <h2 id="app-title" class="kicker">A first look at the app</h2>
       <div class="app-intro">
-        <p class="app-lede">One app for every computer. Any of them can share folders, get files, or both: Mac, Windows and Linux. These are real screenshots of the Windows app.</p>
+        <p class="app-lede">Install Pigeon on both computers. One shares the folders you pick, read&#8209;only. The other browses them and gets what it needs. They connect directly, encrypted end to end. These are real screenshots of the Windows app; the same app runs on Mac and Linux.</p>
       </div>
       <ol class="tour">
         <li class="tour-step">
           <div>
             <span class="num" aria-hidden="true">01</span>
             <h3>Share, get, or both</h3>
-            <p>Install Pigeon on both computers. On the first start, pick what this one does. Nothing is shared until you pick folders, and they are shared read&#8209;only.</p>
+            <p>On the first start, pick what this computer does. Nothing is shared until you pick folders, and they are shared read&#8209;only.</p>
           </div>
           <figure class="shot">
             <picture>
@@ -116,7 +280,7 @@
         <li class="tour-step">
           <div>
             <span class="num" aria-hidden="true">02</span>
-            <h3>Pair once with a 4&#8209;word code</h3>
+            <h3>Pair once with 4 words</h3>
             <p>The sharing computer shows an invite link and a 4&#8209;word code. Paste the link on the other computer and type the code. Each device gets its own key, and you can revoke it any time.</p>
           </div>
           <figure class="shot">
@@ -168,83 +332,113 @@
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="principles-title">
-      <h2 id="principles-title" class="kicker">Principles</h2>
-      <ul class="principles">
+    <!-- 7. Made for -->
+    <section class="block" id="for" aria-labelledby="for-title">
+      <h2 id="for-title" class="kicker">Made for</h2>
+      <ul class="uses">
         <li>
-          <h3>Your files stay on your machine.</h3>
-          <p>No upload, no sync, no cloud copy. Only the file you fetch lands at home.</p>
+          <h3>You, with two computers.</h3>
+          <p>Desktop and laptop. Mac and Windows. The one at home and the one you carry. Your own computers, one app on both.</p>
+        </li>
+        <li>
+          <h3>Freelancers and designers.</h3>
+          <p>Big project files live on the studio machine. Get the one you need on your laptop, without uploading the whole folder first.</p>
+        </li>
+        <li>
+          <h3>Students.</h3>
+          <p>The assignment is on the PC at home and you're at the library. Get it from there instead of going back.</p>
+        </li>
+      </ul>
+      <p class="aside-note">Use Pigeon with computers that are yours or that you're allowed to use this way. On a work computer, follow your employer's rules about files.</p>
+    </section>
+
+    <!-- 8. Trust -->
+    <section class="block" id="trust" aria-labelledby="trust-title">
+      <h2 id="trust-title" class="kicker">Why you can trust it</h2>
+      <ul class="trust">
+        <li>
+          <h3>Open source.</h3>
+          <p>Every line is public on <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>. The installers are built from it by GitHub Actions, in the open, with SHA&#8209;256 sums you can check.</p>
         </li>
         <li>
           <h3>Encrypted end to end.</h3>
-          <p>Devices pair once and prove who they are with keys. No ports to open, no VPN to set up at work.</p>
+          <p>QUIC with TLS 1.3, through <a href="https://www.iroh.computer/" rel="noopener">iroh</a>. No home-made crypto. Even the relay sees only scrambled bytes.</p>
         </li>
         <li>
-          <h3>Open source, built in public.</h3>
-          <p>The code is on <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>. Every day ships a small, working slice, with what broke and what's next.</p>
+          <h3>Read-only, and you stay in charge.</h3>
+          <p>Only the folders you pick, never your whole disk. Pigeon never changes your files. Lost a laptop? Revoke it and it's cut off.</p>
+        </li>
+        <li>
+          <h3>Early beta, said plainly.</h3>
+          <p>About 150 automated tests, break-in attempts included, run on every change. Not independently audited yet. Builds are unsigned for now.</p>
         </li>
       </ul>
+      <p class="built">Built in public, one day at a time: what worked, what broke, what's next. <a href="https://x.com/aliinprod" rel="noopener">Follow the build on X</a></p>
     </section>
 
+    <!-- 9. FAQ -->
     <section class="block" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title" class="kicker">FAQ</h2>
       <div class="faq">
         <details>
-          <summary><span class="q">Which computers does it work on?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>macOS 11 or later (Apple Silicon and Intel), Windows 10 and 11 (64-bit), and 64-bit Linux. Any of them can share, get, or both. Asking for a file from your phone is planned, first through a Telegram bot, later a phone app.</p>
+          <summary><span class="q">Why not just use Google Drive or Telegram?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>They're great when you know ahead of time which file you'll need. Pigeon is for when you didn't: nothing has to be uploaded or sent first, there's no account, no copy in anyone's cloud, and Pigeon sets no file size limit. If the file is already in your Drive or Saved Messages, use that. If it's still on the other computer, that's what Pigeon is for.</p>
+        </details>
+        <details>
+          <summary><span class="q">Is it safe?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Files travel encrypted end to end (QUIC with TLS 1.3), so anyone in between, the relay included, sees only scrambled data. Only devices you paired, once, with a 4-word code, can ask for files, and only from the folders you picked, read-only. Every file is checked with SHA-256 on arrival. About 150 automated tests run on every change, including more than 20 tricks like <code>../</code> to reach files outside a shared folder, wrong keys, and oversized messages from strangers. If a paired device is lost, revoke it and it is cut off within a second. Pigeon is still early and has not been independently audited yet.</p>
         </details>
         <details>
           <summary><span class="q">Why does my computer warn me when I install it?</span><span class="ind" aria-hidden="true"></span></summary>
           <p>The beta isn't signed yet: signing needs paid Apple and Microsoft certificates, and Pigeon doesn't have them yet. So macOS and Windows warn you once. The <a href="download/index.html#first-open">download page</a> shows how to get past it, and how to check with SHA-256 that the file is exactly the one we built.</p>
         </details>
         <details>
-          <summary><span class="q">Is it open source?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Yes. All the code is public at <a href="https://github.com/aliinprod/pigeon" rel="noopener">github.com/aliinprod/pigeon</a>, under the MIT or Apache 2.0 license. The installers are built from it by GitHub Actions, in the open.</p>
+          <summary><span class="q">What if my office network blocks it?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Pigeon still works, but slowly. Both computers connect outward, so there's nothing to open on the router. Usually they then talk directly: in our tests from an office Mac to a home PC that ran at 17 to 21.5 MB/s. If a strict firewall blocks the direct path, files go through a free public relay that sees only encrypted bytes, and that relay is slow: about 0.05 MB/s in our tests. Fine for a document, too slow for a big video. Pigeon shows which path a transfer took.</p>
         </details>
         <details>
-          <summary><span class="q">Can my files be in any folder?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>You choose which folders to share, and everything inside them is available. Pigeon never opens your whole disk.</p>
+          <summary><span class="q">Is it really free?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Yes. The beta is free, with no account and no ads, and the code is open source under the MIT or Apache 2.0 license, so you can read it and build it yourself.</p>
         </details>
         <details>
-          <summary><span class="q">What does Pigeon do on my work computer?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>It answers only your paired devices, checks that each requested file is inside a shared folder, and sends it encrypted. It never changes your files. Our tests try more than 20 tricks, like ../, to reach files outside the shared folder, and every change must refuse all of them before it can be merged.</p>
+          <summary><span class="q">Does the other computer need to be on?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Yes, for now it has to be on, online, and running Pigeon. If you need files from a computer that's off, a cloud drive or Syncthing is the better tool.</p>
         </details>
         <details>
-          <summary><span class="q">Do my files go to a cloud?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>No. Your files stay on your work computer, and only the file you ask for travels to you, encrypted. If a direct connection isn't possible, it passes through a free public relay that sees only encrypted bytes. In our own transfers the direct path ran at 17 to 21 MB/s, the free relay at about 0.05 MB/s, so a strict office firewall can make big files slow for now.</p>
+          <summary><span class="q">Which computers does it work on?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>macOS 11 or later (Apple Silicon and Intel), Windows 10 and 11 (64-bit), and 64-bit Linux. Any of them can share, get, or both. A phone is not supported yet.</p>
         </details>
         <details>
-          <summary><span class="q">Can someone steal my files?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Files travel encrypted (TLS 1.3), so anyone in between, the relay included, sees only scrambled data. Only devices you paired (once, with a 4-word code) can ask for files. Each one gets its own key, and our tests try wrong keys and oversized messages from strangers on every change. Keep your paired devices locked; if one is lost, revoke it on your work computer and it is cut off within a second.</p>
+          <summary><span class="q">What does Pigeon do on the computer that shares?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>It answers only your paired devices, checks that each requested file is inside a folder you shared, and sends it encrypted. It never changes your files and never opens your whole disk.</p>
         </details>
         <details>
-          <summary><span class="q">How do you know it's secure?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Every change runs about 150 automated tests before it can be merged, including break-in attempts and tests that throw thousands of random inputs at the parsers. Every file is checked with a SHA-256 fingerprint on arrival; if a single byte differs, the file is discarded. A threat model with more than 40 security requirements guides the work, and every change is scanned for vulnerable dependencies and leaked secrets. Pigeon is still early and has not been independently audited yet.</p>
-        </details>
-        <details>
-          <summary><span class="q">Does my work computer need to be on?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Yes, for now it has to be on, online, and running Pigeon. Later we'd like to send the files you worked on home ahead of time.</p>
-        </details>
-        <details>
-          <summary><span class="q">Is it free?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Yes, the beta is free. Pricing for later isn't decided yet.</p>
+          <summary><span class="q">Can I use it with my work computer?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Only if you're allowed to. Many companies have rules about moving work files to personal devices, and some block apps they haven't approved. Pigeon is made first for computers that are yours.</p>
         </details>
       </div>
     </section>
 
-    <section class="block follow" aria-labelledby="follow-title">
-      <p class="series">Building Pigeon <span class="logo logo--inline" aria-hidden="true"><img src="assets/logo.webp" alt=""></span> · Day N</p>
-      <h2 id="follow-title">Watch it get built, one day at a time.</h2>
-      <p class="muted">The beta already moves real files. Rough edges included.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="download/index.html">Download the beta</a>
-        <a class="btn btn--ghost" href="https://x.com/aliinprod" rel="noopener">Follow the build on X</a>
+    <!-- 10. Final CTA -->
+    <section class="block final" aria-labelledby="final-title">
+      <h2 id="final-title">Try it on your two computers.</h2>
+      <ol class="three">
+        <li><span class="num" aria-hidden="true">1</span>Install Pigeon on both.</li>
+        <li><span class="num" aria-hidden="true">2</span>Pair them with 4 words.</li>
+        <li><span class="num" aria-hidden="true">3</span>Get your file.</li>
+      </ol>
+      <p class="dl-label" id="dl-label-2">Download free beta</p>
+      <div class="actions actions--os" role="group" aria-labelledby="dl-label-2">
+        <a class="btn btn--primary" href="download/index.html#macos">macOS</a>
+        <a class="btn btn--primary" href="download/index.html#windows">Windows</a>
+        <a class="btn btn--primary" href="download/index.html#linux">Linux</a>
       </div>
+      <p class="fine">Version 0.1.0 beta · free · open source. <a href="https://github.com/aliinprod/pigeon/releases/tag/v0.1.0-beta.1" rel="noopener">Release notes</a></p>
     </section>
   </main>
 
   <footer class="foot">
-    <span>© 2026 Pigeon</span>
+    <span>© 2026 Pigeon · Your files know the way home.</span>
     <span class="credits">Built by <a href="https://x.com/aliinprod" rel="noopener">@aliinprod</a> <span aria-hidden="true">·</span> <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="https://caywriter.pages.dev/" rel="noopener">Portfolio</a></span>
   </footer>
 </body>

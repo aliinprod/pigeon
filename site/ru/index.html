@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pigeon: ваши файлы знают дорогу домой</title>
-  <meta name="description" content="Скачайте бету Pigeon для macOS, Windows и Linux. Забирайте файлы с рабочего компьютера, пока вы дома. Без VPN, открытых портов и копий в облаке. Бесплатно, с открытым кодом.">
+  <title>Pigeon: любой файл с вашего другого компьютера</title>
+  <meta name="description" content="Забирайте любой файл с другого компьютера. Без облака, без VPN и без отправки самому себе заранее. Бесплатная бета с открытым кодом для macOS, Windows и Linux. Без аккаунта.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
 
@@ -13,18 +13,17 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Pigeon">
   <meta property="og:url" content="https://flypigeon.pages.dev/ru/">
-  <meta property="og:title" content="Pigeon: ваши файлы знают дорогу домой">
-  <meta property="og:description" content="Скачайте бету для macOS, Windows и Linux. Забирайте файлы с рабочего компьютера, не выходя из дома. Без VPN, открытых портов и копий в облаке.">
+  <meta property="og:title" content="Pigeon: любой файл с вашего другого компьютера">
+  <meta property="og:description" content="Без облака. Без VPN. Без отправки самому себе заранее. Бесплатная бета с открытым кодом для macOS, Windows и Linux.">
   <meta property="og:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Логотип Pigeon, белый геометрический голубь на чёрном, и надпись: Your files know the way home. Ранняя бета для macOS, Windows и Linux.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pigeon: ваши файлы знают дорогу домой">
-  <meta name="twitter:description" content="Скачайте бету для macOS, Windows и Linux. Забирайте файлы с рабочего компьютера, не выходя из дома. Без VPN, открытых портов и копий в облаке.">
+  <meta name="twitter:title" content="Pigeon: любой файл с вашего другого компьютера">
+  <meta name="twitter:description" content="Без облака. Без VPN. Без отправки самому себе заранее. Бесплатная бета с открытым кодом для macOS, Windows и Linux.">
   <meta name="twitter:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta name="twitter:site" content="@aliinprod">
-
 
   <link rel="alternate" hreflang="en" href="https://flypigeon.pages.dev/">
   <link rel="alternate" hreflang="uz" href="https://flypigeon.pages.dev/uz/">
@@ -60,51 +59,213 @@
   </header>
 
   <main id="main">
+    <!-- 1. Hero -->
     <section class="hero" aria-labelledby="headline">
-      <span class="logo logo--hero"><img src="../assets/logo.webp" alt="Логотип Pigeon: геометрический голубь в полёте"></span>
-      <h1 id="headline">Ваши файлы знают дорогу домой.</h1>
-      <p class="lede">Забирайте файлы с рабочего компьютера, не выходя из дома. Без VPN, открытых портов и копий в облаке.</p>
-      <p class="dl-label" id="dl-label">Скачать бету</p>
+      <figure class="flight" role="img" aria-label="Голубь несёт файл с вашего другого компьютера на тот, что перед вами.">
+        <svg class="flight-art" viewBox="0 0 560 162" aria-hidden="true" focusable="false">
+          <rect class="dev" x="30" y="52" width="104" height="66" rx="6"/>
+          <path class="dev" d="M14 126h136l-8 10H22z"/>
+          <rect class="file" x="70" y="72" width="24" height="30" rx="3"/>
+          <path class="arc" d="M120 70 Q280 -20 440 70"/>
+          <rect class="dev" x="420" y="44" width="124" height="80" rx="6"/>
+          <path class="dev" d="M470 124v12M452 138h56"/>
+          <rect class="file file--arrive" x="470" y="69" width="24" height="30" rx="3"/>
+          <text class="cap" x="82" y="158" text-anchor="middle">другой компьютер</text>
+          <text class="cap" x="482" y="158" text-anchor="middle">вы</text>
+        </svg>
+        <span class="flight-track" aria-hidden="true">
+          <span class="flight-x"><span class="flight-y"><span class="bird">
+            <span class="logo"><img src="../assets/logo.webp" alt=""></span>
+          </span></span></span>
+        </span>
+      </figure>
+
+      <h1 id="headline">Забирайте любой файл с другого компьютера.</h1>
+      <p class="lede">Без облака. Без VPN. Без отправки самому себе заранее.</p>
+
+      <p class="dl-label" id="dl-label">Скачать бесплатную бету</p>
       <div class="actions actions--os" role="group" aria-labelledby="dl-label">
         <a class="btn btn--primary" href="download/index.html#macos">macOS</a>
         <a class="btn btn--primary" href="download/index.html#windows">Windows</a>
         <a class="btn btn--primary" href="download/index.html#linux">Linux</a>
       </div>
-      <p class="fine">Ранняя бета · без цифровой подписи · бесплатно. <a href="download/index.html">Что важно знать</a></p>
+      <a class="see-how" href="#how">Как это работает <span aria-hidden="true">↓</span></a>
+      <p class="fine">Бесплатно · открытый код · без аккаунта. Ранняя бета, сборки без подписи. <a href="download/index.html">Что важно знать</a></p>
     </section>
 
+    <!-- 2. The problem -->
+    <section class="block problem" aria-labelledby="problem-title">
+      <h2 class="kicker">Проблема</h2>
+      <p class="statement" id="problem-title">Файл остался на другом компьютере.</p>
+      <ul class="pains">
+        <li>И вы пересылаете его себе в Telegram, а «Избранное» превращается в свалку.</li>
+        <li>Или отправляете себе на почту, а вложение слишком большое.</li>
+        <li>Или вообще забыли отправить и теперь ждёте до завтра.</li>
+      </ul>
+      <p class="answer">С Pigeon ничего не нужно отправлять заранее. Вы просто идёте и забираете файл.</p>
+    </section>
+
+    <!-- 3. Why Pigeon -->
+    <section class="block" id="why" aria-labelledby="why-title">
+      <h2 id="why-title" class="kicker">Почему Pigeon</h2>
+      <ul class="why">
+        <li>
+          <h3>Ничего не нужно отправлять заранее.</h3>
+          <p>Забыли? Не страшно. Откройте Pigeon, найдите файл на другом компьютере и нажмите Get.</p>
+        </li>
+        <li>
+          <h3>Без лимита на размер файла.</h3>
+          <p>Pigeon его не ставит. При прямом соединении большое видео идёт так же, как PDF.</p>
+        </li>
+        <li>
+          <h3>Без аккаунта и регистрации.</h3>
+          <p>Ни почты, ни пароля. Компьютеры узнают друг друга по собственным ключам.</p>
+        </li>
+        <li>
+          <h3>Без копии в облаке.</h3>
+          <p>Файлы остаются на вашем компьютере. Передаётся только тот файл, который вы запросили, со сквозным шифрованием.</p>
+        </li>
+        <li>
+          <h3>Работает в любой сети.</h3>
+          <p>Дом, офис, кафе, раздача с телефона. Без настройки роутера, открытых портов и VPN.</p>
+        </li>
+        <li>
+          <h3>Бесплатно и с открытым кодом.</h3>
+          <p>MIT или Apache 2.0. Читайте код на <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a> или соберите сами.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. Real numbers -->
+    <section class="block" id="numbers" aria-labelledby="numbers-title">
+      <h2 id="numbers-title" class="kicker">Реальные цифры</h2>
+      <ul class="stats">
+        <li>
+          <p class="stat"><span class="stat-big">50&nbsp;МиБ за 2,44&nbsp;с</span></p>
+          <p>С офисного Mac на домашний ПК, две разные сети, напрямую. 21,5 МБ/с, SHA&#8209;256 совпал. Замерено 23&nbsp;ноября 2026.</p>
+        </li>
+        <li>
+          <p class="stat"><span class="stat-big">4 слова</span></p>
+          <p>Чтобы один раз связать два компьютера. Дальше никаких кодов и ссылок. Проверено в обе стороны: офисный Mac и домашний ПК.</p>
+        </li>
+        <li>
+          <p class="stat"><span class="stat-big">1 ключ</span></p>
+          <p>На каждый компьютер. У каждого связанного устройства свой, так что одно можно отозвать, не трогая остальные.</p>
+        </li>
+      </ul>
+      <p class="honest"><span class="dot" aria-hidden="true"></span>Слабое место: если строгий файрвол блокирует прямой путь, файлы идут через бесплатный публичный промежуточный сервер, а он медленный: около 0,05&nbsp;МБ/с в наших тестах.</p>
+    </section>
+
+    <!-- 5. Comparison -->
+    <section class="block" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title" class="kicker">Pigeon и то, чем вы пользуетесь сейчас</h2>
+      <p class="section-lede">Честное сравнение. Почти все эти инструменты отлично делают свою работу. Вот как они справляются с этой: забрать файл с другого компьютера.</p>
+      <p class="scroll-hint" aria-hidden="true">Листайте таблицу вбок, чтобы увидеть все →</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table class="compare">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col" class="us">Pigeon</th>
+              <th scope="col">Отправить себе <span>Telegram, почта</span></th>
+              <th scope="col">Облачный диск <span>Drive, Dropbox</span></th>
+              <th scope="col">Tailscale <span>или другой VPN</span></th>
+              <th scope="col">Syncthing</th>
+              <th scope="col">AirDrop <span>LocalSend</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Забрать файл, который не отправили заранее</th>
+              <td class="us">Да</td>
+              <td>Нет, сначала отправляете</td>
+              <td>Только если эта папка уже синхронизируется</td>
+              <td>Да, после настройки доступа к файлам (SMB или SSH)</td>
+              <td>Да, если папка синхронизирована</td>
+              <td>Нет, кто-то должен отправить его с другого компьютера</td>
+            </tr>
+            <tr>
+              <th scope="row">Лимит размера файла</th>
+              <td class="us">Pigeon не ограничивает</td>
+              <td>Telegram: 2&nbsp;ГБ на файл (4&nbsp;ГБ с Premium). Почта: около 20–25&nbsp;МБ</td>
+              <td>Объём вашего тарифа</td>
+              <td>Нет</td>
+              <td>Нет, но копируется вся папка</td>
+              <td>Нет</td>
+            </tr>
+            <tr>
+              <th scope="row">Нужен аккаунт</th>
+              <td class="us">Нет</td>
+              <td>Да</td>
+              <td>Да</td>
+              <td>Да</td>
+              <td>Нет</td>
+              <td>Нет</td>
+            </tr>
+            <tr>
+              <th scope="row">Копия в чужом облаке</th>
+              <td class="us">Нет</td>
+              <td>Да</td>
+              <td>Да</td>
+              <td>Нет</td>
+              <td>Нет</td>
+              <td>Нет</td>
+            </tr>
+            <tr>
+              <th scope="row">Работает между разными сетями</th>
+              <td class="us">Да, без настройки роутера</td>
+              <td>Да</td>
+              <td>Да</td>
+              <td>Да</td>
+              <td>Да</td>
+              <td>Нет, одна сеть Wi&#8209;Fi или рядом</td>
+            </tr>
+            <tr>
+              <th scope="row">Работает, когда другой компьютер выключен</th>
+              <td class="us">Нет, он должен быть включён</td>
+              <td>Да</td>
+              <td>Да, если успел синхронизироваться</td>
+              <td>Нет</td>
+              <td>Да, копия уже есть</td>
+              <td>Нет</td>
+            </tr>
+            <tr>
+              <th scope="row">Настройка</th>
+              <td class="us">Установить на оба, ввести 4 слова</td>
+              <td>Не нужна, если уже пользуетесь</td>
+              <td>Установить, войти, дождаться загрузки</td>
+              <td>Установить и войти на обоих, затем настроить доступ к файлам</td>
+              <td>Установить на оба, обменяться ID устройств, выбрать папки, дождаться первой синхронизации</td>
+              <td>Для AirDrop не нужна (только Apple). LocalSend нужно установить</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="better">
+        <h3>Где другие лучше</h3>
+        <ul>
+          <li><strong>Telegram, почта, облачные диски:</strong> работают, когда другой компьютер выключен, есть на телефоне и быстры в любой сети.</li>
+          <li><strong>Tailscale:</strong> полный доступ к другому компьютеру, не только к файлам (любые приложения, SSH, удалённый рабочий стол). Подписанные приложения и годы использования.</li>
+          <li><strong>Syncthing:</strong> постоянно держит целые папки одинаковыми на обоих компьютерах, и копия под рукой даже без интернета.</li>
+          <li><strong>AirDrop, LocalSend:</strong> ничего не нужно связывать, быстрее всего, когда устройства в одной комнате, работают и с телефонами.</li>
+          <li><strong>Pigeon сегодня:</strong> пока нет приложения для телефона, бета-сборки без подписи, и медленно, когда файрвол заставляет идти через бесплатный сервер.</li>
+        </ul>
+        <p class="src">Проверено 2 декабря 2026 по открытым страницам и документации каждого продукта. Лимиты Telegram — с <a href="https://telegram.org/blog/700-million-and-premium" rel="noopener">telegram.org</a>. Нашли ошибку? <a href="https://github.com/aliinprod/pigeon/issues" rel="noopener">Напишите нам</a>.</p>
+      </div>
+    </section>
+
+    <!-- 6. How it works (real app) -->
     <section class="block" id="how" aria-labelledby="how-title">
       <h2 id="how-title" class="kicker">Как это работает</h2>
-      <ol class="steps">
-        <li>
-          <span class="num" aria-hidden="true">01</span>
-          <h3>Откройте папку на работе</h3>
-          <p>Pigeon на рабочем компьютере даёт доступ только к выбранным вами папкам и только на чтение.</p>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">02</span>
-          <h3>Запросите из дома</h3>
-          <p>Pigeon на домашнем компьютере показывает эти папки и запрашивает нужный файл.</p>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">03</span>
-          <h3>Файл летит прямо к вам</h3>
-          <p>Устройства соединяются напрямую, со сквозным шифрованием. Если мешает файрвол, промежуточный сервер передаёт байты, которые сам прочитать не может.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="block" id="app" aria-labelledby="app-title">
-      <h2 id="app-title" class="kicker">Как выглядит приложение</h2>
       <div class="app-intro">
-        <p class="app-lede">Одно приложение для любого компьютера. Каждый может открывать папки, забирать файлы или и то и другое: Mac, Windows и Linux. Это настоящие скриншоты приложения для Windows (интерфейс пока на английском).</p>
+        <p class="app-lede">Установите Pigeon на оба компьютера. Один открывает выбранные вами папки только на чтение. Другой просматривает их и забирает нужное. Они соединяются напрямую, со сквозным шифрованием. Это настоящие скриншоты приложения для Windows (интерфейс пока на английском); то же приложение работает на Mac и Linux.</p>
       </div>
       <ol class="tour">
         <li class="tour-step">
           <div>
             <span class="num" aria-hidden="true">01</span>
             <h3>Открыть, забрать или и то и другое</h3>
-            <p>Установите Pigeon на оба компьютера. При первом запуске выберите, что делает этот. Пока вы не выберете папки, ничего не открыто, а открытые папки доступны только на чтение.</p>
+            <p>При первом запуске выберите, что делает этот компьютер. Пока вы не выберете папки, ничего не открыто, а открытые папки доступны только на чтение.</p>
           </div>
           <figure class="shot">
             <picture>
@@ -168,83 +329,113 @@
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="principles-title">
-      <h2 id="principles-title" class="kicker">Принципы</h2>
-      <ul class="principles">
+    <!-- 7. Made for -->
+    <section class="block" id="for" aria-labelledby="for-title">
+      <h2 id="for-title" class="kicker">Для кого</h2>
+      <ul class="uses">
         <li>
-          <h3>Файлы остаются на вашем компьютере.</h3>
-          <p>Никаких загрузок, синхронизации и копий в облаке. Домой попадает только тот файл, который вы запросили.</p>
+          <h3>Для вас, если у вас два компьютера.</h3>
+          <p>Настольный и ноутбук. Mac и Windows. Тот, что дома, и тот, что всегда с собой. Ваши собственные компьютеры, одно приложение на обоих.</p>
+        </li>
+        <li>
+          <h3>Фрилансеры и дизайнеры.</h3>
+          <p>Большие файлы проектов живут на рабочей станции в студии. Заберите нужный на ноутбук, не загружая заранее всю папку.</p>
+        </li>
+        <li>
+          <h3>Студенты.</h3>
+          <p>Задание на домашнем ПК, а вы в библиотеке. Заберите его оттуда, не возвращаясь домой.</p>
+        </li>
+      </ul>
+      <p class="aside-note">Используйте Pigeon с компьютерами, которые принадлежат вам или которыми вам разрешено так пользоваться. На рабочем компьютере соблюдайте правила работодателя о файлах.</p>
+    </section>
+
+    <!-- 8. Trust -->
+    <section class="block" id="trust" aria-labelledby="trust-title">
+      <h2 id="trust-title" class="kicker">Почему этому можно доверять</h2>
+      <ul class="trust">
+        <li>
+          <h3>Открытый код.</h3>
+          <p>Каждая строка открыта на <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>. Установщики собираются из него в GitHub Actions у всех на виду, с суммами SHA&#8209;256 для проверки.</p>
         </li>
         <li>
           <h3>Сквозное шифрование.</h3>
-          <p>Устройства связываются один раз и подтверждают себя ключами. Не нужно открывать порты или настраивать VPN на работе.</p>
+          <p>QUIC с TLS 1.3 через <a href="https://www.iroh.computer/" rel="noopener">iroh</a>. Никакой самодельной криптографии. Даже промежуточный сервер видит только зашифрованные байты.</p>
         </li>
         <li>
-          <h3>Открытый код, разработка в открытую.</h3>
-          <p>Код лежит на <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>. Каждый день выходит небольшая работающая часть, с честным рассказом, что сломалось и что дальше.</p>
+          <h3>Только чтение, и всё под вашим контролем.</h3>
+          <p>Только выбранные папки, никогда весь диск. Pigeon не меняет ваши файлы. Потеряли ноутбук? Отзовите его, и он будет отключён.</p>
+        </li>
+        <li>
+          <h3>Ранняя бета, говорим прямо.</h3>
+          <p>Около 150 автоматических тестов, включая попытки взлома, на каждое изменение. Независимого аудита пока не было. Сборки пока без подписи.</p>
         </li>
       </ul>
+      <p class="built">Разработка в открытую, день за днём: что получилось, что сломалось, что дальше. <a href="https://x.com/aliinprod" rel="noopener">Следить за разработкой в X</a></p>
     </section>
 
+    <!-- 9. FAQ -->
     <section class="block" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title" class="kicker">Частые вопросы</h2>
       <div class="faq">
         <details>
-          <summary><span class="q">На каких компьютерах это работает?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>macOS 11 и новее (Apple Silicon и Intel), Windows 10 и 11 (64-бит) и 64-битный Linux. Любой из них может открывать папки, забирать файлы или и то и другое. В планах запрашивать файлы с телефона: сначала через Telegram-бота, потом через приложение.</p>
+          <summary><span class="q">Почему не Google Drive или Telegram?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Они отлично подходят, когда вы заранее знаете, какой файл понадобится. Pigeon — для случая, когда не знали: ничего не нужно загружать или отправлять заранее, нет аккаунта, нет копии в чьём-то облаке, и Pigeon не ограничивает размер файла. Если файл уже лежит в Drive или в «Избранном», берите оттуда. Если он всё ещё на другом компьютере, для этого и есть Pigeon.</p>
+        </details>
+        <details>
+          <summary><span class="q">Это безопасно?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Файлы передаются со сквозным шифрованием (QUIC с TLS 1.3), поэтому любой посредник, включая промежуточный сервер, видит только бессмысленный набор данных. Запрашивать файлы могут только устройства, которые вы один раз связали кодом из 4 слов, и только из выбранных вами папок, только на чтение. Каждый файл по прибытии сверяется по SHA-256. На каждое изменение запускается около 150 автоматических тестов, среди них больше 20 приёмов вроде <code>../</code>, чтобы выбраться за пределы открытой папки, чужие ключи и огромные сообщения от незнакомцев. Если связанное устройство потерялось, отзовите его, и оно будет отключено в течение секунды. Pigeon пока в ранней разработке и ещё не проходил независимый аудит.</p>
         </details>
         <details>
           <summary><span class="q">Почему компьютер предупреждает при установке?</span><span class="ind" aria-hidden="true"></span></summary>
           <p>У беты пока нет цифровой подписи: для неё нужны платные сертификаты Apple и Microsoft, а у Pigeon их пока нет. Поэтому macOS и Windows один раз предупреждают. На <a href="download/index.html#first-open">странице загрузки</a> написано, как пройти это предупреждение и как по SHA-256 убедиться, что файл ровно тот, который мы собрали.</p>
         </details>
         <details>
-          <summary><span class="q">Это открытый код?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Да. Весь код открыт: <a href="https://github.com/aliinprod/pigeon" rel="noopener">github.com/aliinprod/pigeon</a>, лицензия MIT или Apache 2.0. Установщики собираются из него в GitHub Actions, у всех на виду.</p>
+          <summary><span class="q">Что, если офисная сеть это блокирует?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Pigeon всё равно работает, но медленно. Оба компьютера подключаются наружу, так что на роутере ничего открывать не нужно. Обычно после этого они соединяются напрямую: в наших тестах с офисного Mac на домашний ПК было 17–21,5 МБ/с. Если строгий файрвол блокирует прямой путь, файлы идут через бесплатный публичный промежуточный сервер, который видит только зашифрованные байты, и он медленный: около 0,05 МБ/с в наших тестах. Для документа хватит, для большого видео слишком медленно. Pigeon показывает, каким путём прошла каждая передача.</p>
         </details>
         <details>
-          <summary><span class="q">Файлы могут лежать в любой папке?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Вы сами выбираете, какие папки открыть, и всё, что в них лежит, будет доступно. Весь диск Pigeon никогда не открывает.</p>
+          <summary><span class="q">Это правда бесплатно?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Да. Бета бесплатна, без аккаунта и рекламы, а код открыт под лицензией MIT или Apache 2.0: его можно прочитать и собрать самому.</p>
         </details>
         <details>
-          <summary><span class="q">Что Pigeon делает на рабочем компьютере?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Отвечает только вашим связанным устройствам, проверяет, что запрошенный файл лежит в открытой папке, и отправляет его в зашифрованном виде. Ваши файлы он никогда не меняет. Наши тесты пробуют больше 20 приёмов вроде ../, чтобы добраться до файлов за пределами открытой папки, и любое изменение должно отбить их все, прежде чем его примут.</p>
+          <summary><span class="q">Другой компьютер должен быть включён?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Да, пока он должен быть включён, подключён к интернету и с запущенным Pigeon. Если нужны файлы с выключенного компьютера, лучше подойдёт облачный диск или Syncthing.</p>
         </details>
         <details>
-          <summary><span class="q">Мои файлы попадают в облако?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Нет. Файлы остаются на рабочем компьютере, к вам в зашифрованном виде приходит только запрошенный файл. Если напрямую соединиться не получается, он идёт через бесплатный публичный промежуточный сервер, который видит только зашифрованные байты. В наших передачах напрямую было 17–21 МБ/с, через бесплатный сервер — около 0,05 МБ/с, так что за строгим офисным файрволом большие файлы пока идут медленно.</p>
+          <summary><span class="q">На каких компьютерах это работает?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>macOS 11 и новее (Apple Silicon и Intel), Windows 10 и 11 (64-бит) и 64-битный Linux. Любой из них может открывать папки, забирать файлы или и то и другое. Телефоны пока не поддерживаются.</p>
         </details>
         <details>
-          <summary><span class="q">Могут ли мои файлы украсть?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Файлы передаются в зашифрованном виде (TLS 1.3), поэтому любой посредник, включая промежуточный сервер, видит только бессмысленный набор данных. Запрашивать файлы могут только устройства, которые вы один раз связали кодом из 4 слов, у каждого свой ключ, и при каждом изменении тесты пробуют войти с чужим ключом и слать огромные сообщения от незнакомцев. Не оставляйте эти устройства без блокировки; потерянное устройство отзовите на рабочем компьютере, и оно будет отключено в течение секунды.</p>
+          <summary><span class="q">Что Pigeon делает на компьютере, который открывает папки?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Отвечает только вашим связанным устройствам, проверяет, что запрошенный файл лежит в открытой вами папке, и отправляет его в зашифрованном виде. Ваши файлы он никогда не меняет и весь диск никогда не открывает.</p>
         </details>
         <details>
-          <summary><span class="q">Откуда вы знаете, что это безопасно?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Каждое изменение перед принятием проходит около 150 автоматических тестов, среди них попытки взлома и тесты, которые бросают в программу тысячи случайных данных. Каждый файл по прибытии сверяется по отпечатку SHA-256; если отличается хоть один байт, файл отбрасывается. Работа идёт по модели угроз с более чем 40 требованиями безопасности, а каждое изменение проверяется на уязвимые зависимости и утёкшие секреты. Pigeon пока в ранней разработке и ещё не проходил независимый аудит.</p>
-        </details>
-        <details>
-          <summary><span class="q">Рабочий компьютер должен быть включён?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Да, пока он должен быть включён, подключён к интернету и с запущенным Pigeon. Позже хотим добавить возможность заранее отправлять домой файлы, с которыми вы работали.</p>
-        </details>
-        <details>
-          <summary><span class="q">Это бесплатно?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Да, бета бесплатна. Цены на будущее ещё не определены.</p>
+          <summary><span class="q">Можно ли пользоваться им на рабочем компьютере?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Только если вам это разрешено. Во многих компаниях есть правила о переносе рабочих файлов на личные устройства, а некоторые блокируют неодобренные приложения. Pigeon сделан прежде всего для ваших собственных компьютеров.</p>
         </details>
       </div>
     </section>
 
-    <section class="block follow" aria-labelledby="follow-title">
-      <p class="series" lang="en">Building Pigeon <span class="logo logo--inline" aria-hidden="true"><img src="../assets/logo.webp" alt=""></span> · Day N</p>
-      <h2 id="follow-title">Смотрите, как Pigeon создаётся, день за днём.</h2>
-      <p class="muted">Бета уже передаёт настоящие файлы. Шероховатости прилагаются.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="download/index.html">Скачать бету</a>
-        <a class="btn btn--ghost" href="https://x.com/aliinprod" rel="noopener">Следить за разработкой в X</a>
+    <!-- 10. Final CTA -->
+    <section class="block final" aria-labelledby="final-title">
+      <h2 id="final-title">Попробуйте на своих двух компьютерах.</h2>
+      <ol class="three">
+        <li><span class="num" aria-hidden="true">1</span>Установите Pigeon на оба.</li>
+        <li><span class="num" aria-hidden="true">2</span>Свяжите их 4 словами.</li>
+        <li><span class="num" aria-hidden="true">3</span>Заберите свой файл.</li>
+      </ol>
+      <p class="dl-label" id="dl-label-2">Скачать бесплатную бету</p>
+      <div class="actions actions--os" role="group" aria-labelledby="dl-label-2">
+        <a class="btn btn--primary" href="download/index.html#macos">macOS</a>
+        <a class="btn btn--primary" href="download/index.html#windows">Windows</a>
+        <a class="btn btn--primary" href="download/index.html#linux">Linux</a>
       </div>
+      <p class="fine">Версия 0.1.0 beta · бесплатно · открытый код. <a href="https://github.com/aliinprod/pigeon/releases/tag/v0.1.0-beta.1" rel="noopener">Заметки к релизу</a></p>
     </section>
   </main>
 
   <footer class="foot">
-    <span>© 2026 Pigeon</span>
+    <span>© 2026 Pigeon · Ваши файлы знают дорогу домой.</span>
     <span class="credits">Автор: <a href="https://x.com/aliinprod" rel="noopener">@aliinprod</a> <span aria-hidden="true">·</span> <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="https://caywriter.pages.dev/" rel="noopener">Портфолио</a></span>
   </footer>
 </body>
