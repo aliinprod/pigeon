@@ -1,4 +1,4 @@
-/* Pigeon: coming-soon page. Plain CSS, no build. */
+/* Pigeon: landing + download pages. Plain CSS, no build. */
 :root {
   --bg: #000;
   --ink: #0b0b0b;
@@ -90,8 +90,9 @@ a { color: inherit; }
   padding: 7px 14px;
   border: 1px solid var(--line); border-radius: 999px;
   font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--paper);
+  color: var(--paper); text-decoration: none; white-space: nowrap;
 }
+a.badge:hover { border-color: var(--paper); }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
 
 .top-right { display: flex; align-items: center; gap: 14px; }
@@ -173,7 +174,7 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
   font: 500 14px/1 var(--font-mono); color: var(--signal);
 }
 
-/* ---------- App tour (design preview screenshots) ---------- */
+/* ---------- App tour (real app screenshots) ---------- */
 .app-intro { max-width: 720px; margin-bottom: clamp(48px, 7vw, 88px); }
 .note {
   display: inline-flex; align-items: center; gap: 10px;
@@ -203,13 +204,93 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
   border: 1px solid var(--line); border-radius: 12px;
   background: #141518;
 }
-/* Pairing: the Mac sheet, with the Windows code screen tucked over its corner. */
-.shot--pair { padding-bottom: 13%; }
-.shot--pair .shot-main { width: 88%; }
-.shot--pair .shot-inset {
-  position: absolute; right: 0; bottom: 0; width: 50%;
+.tour-step a, .faq details p a, .principles p a { color: var(--paper); text-underline-offset: 3px; }
+.follow .actions { margin-top: 0; }
+
+/* ---------- Download (hero buttons + download page) ---------- */
+.dl-label {
+  margin-top: 40px;
+  font: 500 13px/1.4 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--mist);
 }
-.shot--pair .shot-inset img { box-shadow: 0 18px 48px rgba(0, 0, 0, .65); }
+.actions--os { margin-top: 16px; }
+.actions--os .btn { min-width: 148px; }
+@media (max-width: 520px) {
+  .actions--os { width: 100%; flex-wrap: nowrap; gap: 8px; }
+  .actions--os .btn { min-width: 0; flex: 1 1 0; padding: 0 10px; font-size: 15px; }
+}
+.fine {
+  margin-top: 18px;
+  font: 400 14px/1.5 var(--font-body); color: var(--text-2);
+}
+.fine a { color: var(--paper); text-underline-offset: 3px; }
+
+.page-hero {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: clamp(40px, 8vw, 96px) var(--gutter) clamp(48px, 7vw, 88px);
+}
+.page-hero h1 {
+  font-size: clamp(40px, 7vw, 84px); line-height: 1; letter-spacing: -0.04em;
+  max-width: 14ch; text-wrap: balance;
+}
+.page-hero .lede { margin-top: 24px; max-width: 46ch; text-wrap: pretty; }
+.page-hero .note { margin-top: 28px; }
+
+.oses { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 900px) { .oses { grid-template-columns: repeat(3, 1fr); } }
+.os {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: clamp(24px, 3vw, 32px);
+  border: 1px solid var(--line); border-radius: 16px;
+  scroll-margin-top: 24px;
+}
+.os:target { border-color: var(--paper); }
+.os h3 { font-size: clamp(26px, 2.6vw, 32px); line-height: 1.1; }
+.os .req { color: var(--text-2); font-size: 15px; line-height: 1.5; }
+.os .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+.os .btn { min-height: 46px; padding: 0 20px; font-size: 15px; }
+.os .file { font: 400 13px/1.4 var(--font-mono); color: var(--mist); overflow-wrap: anywhere; }
+.all-files { margin-top: 24px; color: var(--text-2); font-size: 15px; }
+.all-files a, .prose a, .limits a { color: var(--paper); text-underline-offset: 3px; }
+
+.prose { max-width: 720px; }
+.prose > p { color: var(--text-2); }
+.prose > p + p { margin-top: 14px; }
+.prose h3 {
+  font-size: clamp(20px, 2vw, 22px); line-height: 1.25;
+  margin: 40px 0 14px;
+}
+.prose ol, .prose ul { margin: 0; padding-left: 1.3em; color: var(--text-2); }
+.prose li + li { margin-top: 10px; }
+.prose li::marker { color: var(--mist); font-family: var(--font-mono); font-size: 0.9em; }
+.prose strong, .limits strong { color: var(--paper); font-weight: 600; }
+.prose .aside { margin-top: 12px; font-size: 15px; color: var(--mist); }
+
+code, kbd { font-family: var(--font-mono); font-size: 0.88em; }
+:not(pre) > code { color: var(--paper); overflow-wrap: anywhere; }
+pre {
+  margin: 12px 0 0; padding: 14px 16px;
+  background: #0d0e10; border: 1px solid var(--line); border-radius: 10px;
+  font: 400 14px/1.55 var(--font-mono); color: var(--paper);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+pre code { font-size: inherit; }
+
+.sums { margin: 24px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.sums div { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+@media (min-width: 900px) { .sums div { grid-template-columns: 290px 1fr; gap: 24px; } }
+.sums dt { font: 500 14px/1.5 var(--font-mono); color: var(--paper); overflow-wrap: anywhere; }
+.sums dd { margin: 0; font: 400 13px/1.5 var(--font-mono); color: var(--text-2); overflow-wrap: anywhere; }
+
+.limits { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(28px, 3vw, 36px); max-width: 980px; }
+@media (min-width: 820px) { .limits { grid-template-columns: repeat(2, 1fr); column-gap: 56px; } }
+.limits h3 { font-size: clamp(20px, 2vw, 22px); line-height: 1.25; margin-bottom: 8px; }
+.limits p { color: var(--text-2); max-width: 44ch; }
+
+/* Download page: 4 pairing steps */
+@media (min-width: 1000px) { .steps.steps--4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 820px) and (max-width: 999px) { .steps.steps--4 { grid-template-columns: repeat(2, 1fr); } }
+.steps strong { color: var(--paper); font-weight: 600; }
 
 /* ---------- FAQ (native details/summary, no JS) ---------- */
 .faq { max-width: 820px; border-bottom: 1px solid var(--line); }
@@ -262,6 +343,7 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
 .hero > :nth-child(2) { animation-delay: .08s; }
 .hero > :nth-child(3) { animation-delay: .16s; }
 .hero > :nth-child(4) { animation-delay: .24s; }
+.hero > :nth-child(n+5) { animation-delay: .3s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
