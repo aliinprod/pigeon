@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pigeon: fayllaringiz uyga yo‘lni o‘zi topadi</title>
-  <meta name="description" content="Pigeon ish kompyuteringizdagi fayllarni uydan turib olishga yordam beradi. VPN’siz, port ochmasdan va bulutga yuklamasdan. Tez orada.">
+  <meta name="description" content="Pigeon beta versiyasini macOS, Windows va Linux uchun yuklab oling. Ish kompyuteringizdagi fayllarni uydan turib oling. VPN’siz, port ochmasdan va bulutga yuklamasdan. Bepul, kodi ochiq.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
 
@@ -12,15 +12,16 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="uz_UZ">
   <meta property="og:site_name" content="Pigeon">
+  <meta property="og:url" content="https://flypigeon.pages.dev/uz/">
   <meta property="og:title" content="Pigeon: fayllaringiz uyga yo‘lni o‘zi topadi">
-  <meta property="og:description" content="Ish kompyuteringizdagi fayllarni uydan turib oling. VPN’siz, port ochmasdan va bulutga yuklamasdan.">
+  <meta property="og:description" content="Beta versiyani macOS, Windows va Linux uchun yuklab oling. Ish kompyuteringizdagi fayllarni uydan turib oling. VPN’siz, port ochmasdan va bulutga yuklamasdan.">
   <meta property="og:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pigeon logotipi, qora fonda oq geometrik kaptar va yozuv: Your files know the way home.">
+  <meta property="og:image:alt" content="Pigeon logotipi, qora fonda oq geometrik kaptar va yozuv: Your files know the way home. macOS, Windows va Linux uchun erta beta.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pigeon: fayllaringiz uyga yo‘lni o‘zi topadi">
-  <meta name="twitter:description" content="Ish kompyuteringizdagi fayllarni uydan turib oling. VPN’siz, port ochmasdan va bulutga yuklamasdan.">
+  <meta name="twitter:description" content="Beta versiyani macOS, Windows va Linux uchun yuklab oling. Ish kompyuteringizdagi fayllarni uydan turib oling. VPN’siz, port ochmasdan va bulutga yuklamasdan.">
   <meta name="twitter:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta name="twitter:site" content="@aliinprod">
 
@@ -54,7 +55,7 @@
         <span aria-hidden="true">·</span>
         <a href="../ru/index.html" hreflang="ru" lang="ru">RU</a>
       </nav>
-      <span class="badge"><span class="dot" aria-hidden="true"></span>Tez orada</span>
+      <a class="badge" href="download/index.html"><span class="dot" aria-hidden="true"></span>Beta</a>
     </div>
   </header>
 
@@ -63,10 +64,13 @@
       <span class="logo logo--hero"><img src="../assets/logo.webp" alt="Pigeon logotipi: uchib ketayotgan geometrik kaptar"></span>
       <h1 id="headline">Fayllaringiz uyga yo‘lni o‘zi topadi.</h1>
       <p class="lede">Ish kompyuteringizdagi fayllarni uydan turib oling. VPN’siz, port ochmasdan va bulutga yuklamasdan.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="https://x.com/aliinprod" rel="noopener">Jarayonni X’da kuzating</a>
-        <a class="btn btn--ghost" href="#how">Qanday ishlaydi</a>
+      <p class="dl-label" id="dl-label">Beta versiyani yuklab oling</p>
+      <div class="actions actions--os" role="group" aria-labelledby="dl-label">
+        <a class="btn btn--primary" href="download/index.html#macos">macOS</a>
+        <a class="btn btn--primary" href="download/index.html#windows">Windows</a>
+        <a class="btn btn--primary" href="download/index.html#linux">Linux</a>
       </div>
+      <p class="fine">Erta beta · raqamli imzosiz · bepul. <a href="download/index.html">Nimalarni bilish kerak</a></p>
     </section>
 
     <section class="block" id="how" aria-labelledby="how-title">
@@ -75,12 +79,12 @@
         <li>
           <span class="num" aria-hidden="true">01</span>
           <h3>Ish kompyuterida papkani tanlang</h3>
-          <p>Ish kompyuteringizga kichik dastur o‘rnatiladi. U faqat siz tanlagan papkalarni ochadi va ulardagi fayllarni o‘zgartirmaydi.</p>
+          <p>Ish kompyuteringizdagi Pigeon faqat siz tanlagan papkalarni ochadi va ulardagi fayllarni o‘zgartirmaydi.</p>
         </li>
         <li>
           <span class="num" aria-hidden="true">02</span>
           <h3>Uydan so‘rang</h3>
-          <p>Uydagi ilovada o‘sha papkalar ko‘rinadi. Kerakli faylni tanlaysiz.</p>
+          <p>Uydagi kompyuteringizdagi Pigeon’da o‘sha papkalar ko‘rinadi. Kerakli faylni tanlaysiz.</p>
         </li>
         <li>
           <span class="num" aria-hidden="true">03</span>
@@ -93,20 +97,19 @@
     <section class="block" id="app" aria-labelledby="app-title">
       <h2 id="app-title" class="kicker">Ilova qanday ko‘rinadi</h2>
       <div class="app-intro">
-        <p class="note"><span class="dot" aria-hidden="true"></span>Bu dizayn namunasi — ilova tez orada chiqadi</p>
-        <p class="app-lede">Istalgan kompyuteringiz papkalarini ochib berishi ham, fayl olishi ham mumkin. Hozir Mac va Windows’da, Linux’da ham tez orada. Rasmlarda Mac papkani ochib bergan, Windows kompyuter esa fayl olyapti.</p>
+        <p class="app-lede">Har bir kompyuter uchun bitta ilova. Istalgan kompyuteringiz papkalarini ochib berishi, fayl olishi yoki ikkalasini qilishi mumkin: Mac, Windows va Linux. Bular Windows ilovasining haqiqiy skrinshotlari (ilova hozircha ingliz tilida).</p>
       </div>
       <ol class="tour">
         <li class="tour-step">
           <div>
             <span class="num" aria-hidden="true">01</span>
-            <h3>Papkani tanlang</h3>
-            <p>Uydan kerak bo‘ladigan papkalarni tanlaysiz. Ular faqat o‘qish uchun ochiladi, menyu panelida esa kim qaysi faylni olgani ko‘rinib turadi.</p>
+            <h3>Ochib berish, olish yoki ikkalasi</h3>
+            <p>Pigeon’ni ikkala kompyuterga o‘rnating. Birinchi ishga tushirganda bu kompyuter nima qilishini tanlaysiz. Papka tanlamaguningizcha hech narsa ochilmaydi, tanlangan papkalar esa faqat o‘qish uchun ochiladi.</p>
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="../assets/app/share-dark.webp" media="(prefers-color-scheme: dark)" width="630" height="480">
-              <img src="../assets/app/share-light.webp" width="630" height="480" loading="lazy" decoding="async" alt="Mac menyu panelidagi Pigeon: internetga ulangan, ForHome va Projects/Q4 papkalari faqat o‘qish uchun ochilgan, Home PC olgan so‘nggi fayllar ko‘rinadi.">
+              <source srcset="../assets/app/welcome-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="../assets/app/welcome-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Windows’dagi Pigeon, birinchi ishga tushirish: bu kompyuterda nima qilmoqchisiz? Ikki tanlov: shu kompyuterdagi papkalarni ochib berish yoki boshqa kompyuterdan fayl olish.">
             </picture>
           </figure>
         </li>
@@ -114,16 +117,12 @@
           <div>
             <span class="num" aria-hidden="true">02</span>
             <h3>4 so‘zli kod bilan bir marta ulang</h3>
-            <p>Taklif havolasini o‘zingizga yuborasiz, keyin 4 so‘zli kodni ikkinchi kompyuterda terasiz. Har bir qurilmaning o‘z kaliti bor, uni istalgan payt bekor qilishingiz mumkin.</p>
+            <p>Papkalarni ochib bergan kompyuter taklif havolasi va 4 so‘zli kodni ko‘rsatadi. Havolani ikkinchi kompyuterga qo‘yasiz va kodni terasiz. Har bir qurilmaning o‘z kaliti bor, uni istalgan payt bekor qilishingiz mumkin.</p>
           </div>
-          <figure class="shot shot--pair">
-            <picture class="shot-main">
-              <source srcset="../assets/app/pair-mac-dark.webp" media="(prefers-color-scheme: dark)" width="800" height="600">
-              <img src="../assets/app/pair-mac-light.webp" width="800" height="600" loading="lazy" decoding="async" alt="Mac’da qurilma ulash oynasi: nusxa olinadigan taklif havolasi va 4 so‘zli kod: otter plaza crumb vivid. Bir martalik, 3 ta urinish.">
-            </picture>
-            <picture class="shot-inset">
-              <source srcset="../assets/app/pair-win-dark.webp" media="(prefers-color-scheme: dark)" width="520" height="380">
-              <img src="../assets/app/pair-win-light.webp" width="520" height="380" loading="lazy" decoding="async" alt="Windows kompyuterda 4 so‘zli kod terilmoqda, uchinchi so‘z uchun takliflar chiqqan.">
+          <figure class="shot">
+            <picture>
+              <source srcset="../assets/app/code-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="../assets/app/code-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Home PC’da Office PC ko‘rsatgan 4 so‘zli kod terilmoqda, oxirgi so‘z uchun taklif chiqqan.">
             </picture>
           </figure>
         </li>
@@ -135,8 +134,8 @@
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="../assets/app/browse-dark.webp" media="(prefers-color-scheme: dark)" width="1040" height="636">
-              <img src="../assets/app/browse-light.webp" width="1040" height="636" loading="lazy" decoding="async" alt="Windows’dagi Pigeon: Work Mac, ForHome, Reports papkasidagi to‘rtta fayl, hajmlari va Get tugmasi.">
+              <source srcset="../assets/app/browse-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="../assets/app/browse-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Home PC Office PC’dagi ForHome, Reports papkasini ko‘ryapti: uchta fayl, hajmlari va Get tugmasi.">
             </picture>
           </figure>
         </li>
@@ -144,12 +143,25 @@
           <div>
             <span class="num" aria-hidden="true">04</span>
             <h3>To‘g‘ridan-to‘g‘ri va tekshirilgan holda</h3>
-            <p>Tarmoq imkon bersa, fayl to‘g‘ridan-to‘g‘ri keladi, bo‘lmasa oraliq server orqali. Har bir fayl SHA&#8209;256 bilan tekshiriladi va hech qaysi fayl ustidan yozilmaydi.</p>
+            <p>Tarmoq imkon bersa, fayl to‘g‘ridan-to‘g‘ri keladi, bo‘lmasa oraliq server orqali. Har bir fayl SHA&#8209;256 bilan tekshiriladi va hech qaysi fayl ustidan yozilmaydi: ikkinchi nusxa yangi nom oladi.</p>
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="../assets/app/transfers-dark.webp" media="(prefers-color-scheme: dark)" width="1040" height="636">
-              <img src="../assets/app/transfers-light.webp" width="1040" height="636" loading="lazy" decoding="async" alt="Windows’dagi yuklab olishlar: ikkitasi jarayonda (biri to‘g‘ridan-to‘g‘ri, biri oraliq server orqali), ikkitasi tugagan va SHA-256 bilan tekshirilgan.">
+              <source srcset="../assets/app/transfers-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="../assets/app/transfers-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Home PC’dagi yuklab olishlar: Office PC’dan kelgan to‘rtta tayyor fayl, har biri SHA-256 verified va Direct belgili, biri shu nomli fayl borligi uchun yangi nusxa sifatida saqlangan.">
+            </picture>
+          </figure>
+        </li>
+        <li class="tour-step">
+          <div>
+            <span class="num" aria-hidden="true">05</span>
+            <h3>Xohlasangiz, ikki tomonga</h3>
+            <p>Har bir ulanish bir tomonga ishlaydi. Teskari tomonga ham ulasangiz, har bir kompyuter ikkinchisidan fayl ola oladi. Qurilmani bir bosishda bekor qilish yoki unutish mumkin.</p>
+          </div>
+          <figure class="shot">
+            <picture>
+              <source srcset="../assets/app/devices-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="../assets/app/devices-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Office PC’dagi qurilmalar: Home PC bu kompyuterdan fayl ola oladi, bu kompyuter esa Home PC’dan. Revoke, Browse va Forget tugmalari va har bir qurilmaning barmoq izi.">
             </picture>
           </figure>
         </li>
@@ -168,8 +180,8 @@
           <p>Fayllar yo‘lda shifrlanadi. Kompyuterlar bir marta ulanadi va bir-birini maxsus kalit orqali taniydi. Port ochish yoki VPN sozlash shart emas.</p>
         </li>
         <li>
-          <h3>Ko‘z oldingizda yaratiladi.</h3>
-          <p>Har kuni yangi qadam: nima ishladi, nima buzildi va keyin nima qilinadi. Hammasi ochiq.</p>
+          <h3>Kodi ochiq, ko‘z oldingizda yaratiladi.</h3>
+          <p>Kod <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>’da. Har kuni yangi qadam: nima ishladi, nima buzildi va keyin nima qilinadi.</p>
         </li>
       </ul>
     </section>
@@ -178,20 +190,28 @@
       <h2 id="faq-title" class="kicker">Ko‘p so‘raladigan savollar</h2>
       <div class="faq">
         <details>
-          <summary><span class="q">Faqat kompyuterdan kompyuterga ishlaydimi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Hozircha ha: ish kompyuteringizdan uydagi kompyuteringizga. Telefondan fayl so‘rash ham rejada bor: avval Telegram bot orqali, keyin telefon ilovasi orqali.</p>
+          <summary><span class="q">Qaysi kompyuterlarda ishlaydi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>macOS 11 va undan yangisi (Apple Silicon va Intel), Windows 10 va 11 (64-bit) hamda 64-bitli Linux. Ularning istalgani papka ochib berishi, fayl olishi yoki ikkalasini qilishi mumkin. Telefondan fayl so‘rash ham rejada bor: avval Telegram bot orqali, keyin telefon ilovasi orqali.</p>
+        </details>
+        <details>
+          <summary><span class="q">O‘rnatayotganda kompyuter nega ogohlantiradi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Beta versiya hali raqamli imzolanmagan: buning uchun Apple va Microsoft’ning pullik sertifikatlari kerak, Pigeon’da esa ular hali yo‘q. Shuning uchun macOS va Windows bir marta ogohlantiradi. <a href="download/index.html#first-open">Yuklab olish sahifasida</a> bu ogohlantirishdan qanday o‘tish va fayl aynan biz yig‘gan fayl ekanini SHA-256 orqali qanday tekshirish yozilgan.</p>
+        </details>
+        <details>
+          <summary><span class="q">Kodi ochiqmi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Ha. Butun kod ochiq: <a href="https://github.com/aliinprod/pigeon" rel="noopener">github.com/aliinprod/pigeon</a>, MIT yoki Apache 2.0 litsenziyasi ostida. O‘rnatish fayllari shu koddan GitHub Actions’da, hammaning ko‘z oldida yig‘iladi.</p>
         </details>
         <details>
           <summary><span class="q">Fayllarim istalgan papkada bo‘lishi mumkinmi?</span><span class="ind" aria-hidden="true"></span></summary>
           <p>Qaysi papkalarni ochishni o‘zingiz tanlaysiz, ulardagi hamma narsa uydan ko‘rinadi. Pigeon hech qachon butun diskingizni ochib bermaydi.</p>
         </details>
         <details>
-          <summary><span class="q">Ish kompyuterimdagi dastur nima qiladi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Bu orqa fonda ishlaydigan kichik dastur. U faqat siz ulagan qurilmalarga javob beradi, so‘ralgan fayl tanlangan papkada ekanini tekshiradi va uni shifrlangan holda yuboradi; fayllaringizni hech qachon o‘zgartirmaydi. Testlarimiz tanlangan papkadan tashqaridagi faylga yetib olishning 20 dan ortiq usulini (masalan, ../) sinab ko‘radi va har bir yangilanish qabul qilinishidan oldin dastur ularning hammasini rad etishi shart.</p>
+          <summary><span class="q">Pigeon ish kompyuterimda nima qiladi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>U faqat siz ulagan qurilmalarga javob beradi, so‘ralgan fayl tanlangan papkada ekanini tekshiradi va uni shifrlangan holda yuboradi; fayllaringizni hech qachon o‘zgartirmaydi. Testlarimiz tanlangan papkadan tashqaridagi faylga yetib olishning 20 dan ortiq usulini (masalan, ../) sinab ko‘radi va har bir yangilanish qabul qilinishidan oldin dastur ularning hammasini rad etishi shart.</p>
         </details>
         <details>
           <summary><span class="q">Fayllarim bulutga yuklanadimi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Yo‘q. Fayllar ish kompyuteringizda qoladi, sizga faqat so‘ragan faylingiz shifrlangan holda keladi. To‘g‘ridan-to‘g‘ri ulanib bo‘lmasa, fayl oraliq server orqali o‘tadi, lekin server faqat shifrlangan ma’lumotni ko‘radi. Turli tarmoqlardagi Mac va Windows kompyuter o‘rtasidagi haqiqiy sinovda 10 MB fayl to‘g‘ridan-to‘g‘ri 1 soniyadan tezroq yetib keldi, oraliq server orqali esa sekinroq, lekin xuddi shunday butun holda keldi.</p>
+          <p>Yo‘q. Fayllar ish kompyuteringizda qoladi, sizga faqat so‘ragan faylingiz shifrlangan holda keladi. To‘g‘ridan-to‘g‘ri ulanib bo‘lmasa, fayl bepul ommaviy oraliq server orqali o‘tadi, server esa faqat shifrlangan ma’lumotni ko‘radi. O‘zimizning uzatishlarimizda to‘g‘ridan-to‘g‘ri tezlik 17–21 MB/s, bepul server orqali esa taxminan 0,05 MB/s bo‘ldi. Shuning uchun qattiq himoyalangan ishxona tarmog‘ida katta fayllar hozircha sekin keladi.</p>
         </details>
         <details>
           <summary><span class="q">Fayllarimni kimdir o‘g‘irlab olishi mumkinmi?</span><span class="ind" aria-hidden="true"></span></summary>
@@ -199,15 +219,15 @@
         </details>
         <details>
           <summary><span class="q">Xavfsiz ekanini qayerdan bilasiz?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Har bir yangilanish qabul qilinishidan oldin Mac va Windows’da 40 ga yaqin avtomatik testdan o‘tadi: ular orasida buzib kirishga urinadigan va dasturga minglab tasodifiy ma’lumot yuboradigan testlar bor. Har bir fayl yetib kelganda barmoq izi (SHA-256) bilan tekshiriladi; birorta bayt farq qilsa, fayl qabul qilinmaydi. Loyihada alohida xavfsizlik tahlili (xavflar ro‘yxati va 28 ta xavfsizlik talabi) bor, har bir yangilanishda zaif kutubxonalar va tasodifan ochilib qolgan maxfiy kalitlar tekshiriladi. Pigeon hali erta bosqichda va mustaqil auditdan o‘tmagan.</p>
+          <p>Har bir yangilanish qabul qilinishidan oldin 150 ga yaqin avtomatik testdan o‘tadi: ular orasida buzib kirishga urinadigan va dasturga minglab tasodifiy ma’lumot yuboradigan testlar bor. Har bir fayl yetib kelganda barmoq izi (SHA-256) bilan tekshiriladi; birorta bayt farq qilsa, fayl qabul qilinmaydi. Loyihada alohida xavfsizlik tahlili (xavflar ro‘yxati va 40 dan ortiq xavfsizlik talabi) bor, har bir yangilanishda zaif kutubxonalar va tasodifan ochilib qolgan maxfiy kalitlar tekshiriladi. Pigeon hali erta bosqichda va mustaqil auditdan o‘tmagan.</p>
         </details>
         <details>
           <summary><span class="q">Ish kompyuterim yoniq turishi kerakmi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Ha, hozircha u yoniq va internetga ulangan bo‘lishi kerak. Keyinroq ustida ishlagan fayllaringizni uyga oldindan yuborib qo‘yish ham rejada bor.</p>
+          <p>Ha, hozircha u yoniq, internetga ulangan va unda Pigeon ishlab turgan bo‘lishi kerak. Keyinroq ustida ishlagan fayllaringizni uyga oldindan yuborib qo‘yish ham rejada bor.</p>
         </details>
         <details>
           <summary><span class="q">Pigeon bepulmi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Pigeon hali ishlab chiqilmoqda. Chiqqanda uni bepul sinab ko‘rish mumkin bo‘ladi, narxi hali belgilanmagan.</p>
+          <p>Ha, beta versiya bepul. Keyingi narxlar hali belgilanmagan.</p>
         </details>
       </div>
     </section>
@@ -215,14 +235,17 @@
     <section class="block follow" aria-labelledby="follow-title">
       <p class="series" lang="en">Building Pigeon <span class="logo logo--inline" aria-hidden="true"><img src="../assets/logo.webp" alt=""></span> · Day N</p>
       <h2 id="follow-title">Pigeon qanday yaratilayotganini kunma-kun kuzating.</h2>
-      <p class="muted">Dastlabki versiya allaqachon haqiqiy fayllarni uzatyapti. Hali xom, lekin ishlaydi.</p>
-      <a class="btn btn--primary" href="https://x.com/aliinprod" rel="noopener">Jarayonni X’da kuzating</a>
+      <p class="muted">Beta versiya allaqachon haqiqiy fayllarni uzatyapti. Hali xom, lekin ishlaydi.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="download/index.html">Beta versiyani yuklab olish</a>
+        <a class="btn btn--ghost" href="https://x.com/aliinprod" rel="noopener">Jarayonni X’da kuzating</a>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
     <span>© 2026 Pigeon</span>
-    <span class="credits">Muallif: <a href="https://x.com/aliinprod" rel="noopener">@aliinprod</a> <span aria-hidden="true">·</span> <a href="https://caywriter.pages.dev/" rel="noopener">Portfolio</a></span>
+    <span class="credits">Muallif: <a href="https://x.com/aliinprod" rel="noopener">@aliinprod</a> <span aria-hidden="true">·</span> <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="https://caywriter.pages.dev/" rel="noopener">Portfolio</a></span>
   </footer>
 </body>
 </html>
