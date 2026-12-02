@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pigeon: ваши файлы знают дорогу домой</title>
-  <meta name="description" content="Pigeon забирает файлы с рабочего компьютера, пока вы дома. Без VPN, открытых портов и копий в облаке. Скоро. Разрабатывается открыто.">
+  <meta name="description" content="Скачайте бету Pigeon для macOS, Windows и Linux. Забирайте файлы с рабочего компьютера, пока вы дома. Без VPN, открытых портов и копий в облаке. Бесплатно, с открытым кодом.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
 
@@ -12,15 +12,16 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Pigeon">
+  <meta property="og:url" content="https://flypigeon.pages.dev/ru/">
   <meta property="og:title" content="Pigeon: ваши файлы знают дорогу домой">
-  <meta property="og:description" content="Забирайте файлы с рабочего компьютера, не выходя из дома. Без VPN, открытых портов и копий в облаке.">
+  <meta property="og:description" content="Скачайте бету для macOS, Windows и Linux. Забирайте файлы с рабочего компьютера, не выходя из дома. Без VPN, открытых портов и копий в облаке.">
   <meta property="og:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Логотип Pigeon, белый геометрический голубь на чёрном, и надпись: Your files know the way home.">
+  <meta property="og:image:alt" content="Логотип Pigeon, белый геометрический голубь на чёрном, и надпись: Your files know the way home. Ранняя бета для macOS, Windows и Linux.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pigeon: ваши файлы знают дорогу домой">
-  <meta name="twitter:description" content="Забирайте файлы с рабочего компьютера, не выходя из дома. Без VPN, открытых портов и копий в облаке.">
+  <meta name="twitter:description" content="Скачайте бету для macOS, Windows и Linux. Забирайте файлы с рабочего компьютера, не выходя из дома. Без VPN, открытых портов и копий в облаке.">
   <meta name="twitter:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta name="twitter:site" content="@aliinprod">
 
@@ -54,7 +55,7 @@
         <span aria-hidden="true">·</span>
         <a href="../ru/index.html" hreflang="ru" lang="ru" aria-current="page">RU</a>
       </nav>
-      <span class="badge"><span class="dot" aria-hidden="true"></span>Скоро</span>
+      <a class="badge" href="download/index.html"><span class="dot" aria-hidden="true"></span>Бета</a>
     </div>
   </header>
 
@@ -63,10 +64,13 @@
       <span class="logo logo--hero"><img src="../assets/logo.webp" alt="Логотип Pigeon: геометрический голубь в полёте"></span>
       <h1 id="headline">Ваши файлы знают дорогу домой.</h1>
       <p class="lede">Забирайте файлы с рабочего компьютера, не выходя из дома. Без VPN, открытых портов и копий в облаке.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="https://x.com/aliinprod" rel="noopener">Следить за разработкой в X</a>
-        <a class="btn btn--ghost" href="#how">Как это работает</a>
+      <p class="dl-label" id="dl-label">Скачать бету</p>
+      <div class="actions actions--os" role="group" aria-labelledby="dl-label">
+        <a class="btn btn--primary" href="download/index.html#macos">macOS</a>
+        <a class="btn btn--primary" href="download/index.html#windows">Windows</a>
+        <a class="btn btn--primary" href="download/index.html#linux">Linux</a>
       </div>
+      <p class="fine">Ранняя бета · без цифровой подписи · бесплатно. <a href="download/index.html">Что важно знать</a></p>
     </section>
 
     <section class="block" id="how" aria-labelledby="how-title">
@@ -75,17 +79,17 @@
         <li>
           <span class="num" aria-hidden="true">01</span>
           <h3>Откройте папку на работе</h3>
-          <p>На рабочем компьютере работает небольшой агент. Он даёт доступ только к выбранным вами папкам и только на чтение.</p>
+          <p>Pigeon на рабочем компьютере даёт доступ только к выбранным вами папкам и только на чтение.</p>
         </li>
         <li>
           <span class="num" aria-hidden="true">02</span>
           <h3>Запросите из дома</h3>
-          <p>Приложение на домашнем ПК показывает эти папки и запрашивает нужный файл.</p>
+          <p>Pigeon на домашнем компьютере показывает эти папки и запрашивает нужный файл.</p>
         </li>
         <li>
           <span class="num" aria-hidden="true">03</span>
           <h3>Файл летит прямо к вам</h3>
-          <p>Устройства соединяются напрямую, со сквозным шифрованием. Если мешает файрвол, ретранслятор передаёт байты, которые сам прочитать не может.</p>
+          <p>Устройства соединяются напрямую, со сквозным шифрованием. Если мешает файрвол, промежуточный сервер передаёт байты, которые сам прочитать не может.</p>
         </li>
       </ol>
     </section>
@@ -93,20 +97,19 @@
     <section class="block" id="app" aria-labelledby="app-title">
       <h2 id="app-title" class="kicker">Как выглядит приложение</h2>
       <div class="app-intro">
-        <p class="note"><span class="dot" aria-hidden="true"></span>Это макет дизайна — приложение скоро выйдет</p>
-        <p class="app-lede">Любой ваш компьютер может и открывать папки, и забирать файлы: сейчас Mac и Windows, скоро Linux. На этих экранах Mac открывает папку, а компьютер с Windows забирает файлы.</p>
+        <p class="app-lede">Одно приложение для любого компьютера. Каждый может открывать папки, забирать файлы или и то и другое: Mac, Windows и Linux. Это настоящие скриншоты приложения для Windows (интерфейс пока на английском).</p>
       </div>
       <ol class="tour">
         <li class="tour-step">
           <div>
             <span class="num" aria-hidden="true">01</span>
-            <h3>Откройте папку</h3>
-            <p>Выберите папки, которые понадобятся дома. Они открыты только на чтение, а в строке меню видно, кто что забрал.</p>
+            <h3>Открыть, забрать или и то и другое</h3>
+            <p>Установите Pigeon на оба компьютера. При первом запуске выберите, что делает этот. Пока вы не выберете папки, ничего не открыто, а открытые папки доступны только на чтение.</p>
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="../assets/app/share-dark.webp" media="(prefers-color-scheme: dark)" width="630" height="480">
-              <img src="../assets/app/share-light.webp" width="630" height="480" loading="lazy" decoding="async" alt="Pigeon в строке меню Mac: в сети, папки ForHome и Projects/Q4 открыты только на чтение, видны последние файлы, которые забрал Home PC.">
+              <source srcset="../assets/app/welcome-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="../assets/app/welcome-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Pigeon на Windows, первый запуск: что вы хотите делать на этом компьютере? Два варианта: открыть папки с этого компьютера или забрать файлы с другого.">
             </picture>
           </figure>
         </li>
@@ -114,16 +117,12 @@
           <div>
             <span class="num" aria-hidden="true">02</span>
             <h3>Свяжите устройства один раз кодом из 4&nbsp;слов</h3>
-            <p>Отправьте себе ссылку-приглашение и введите код из 4&nbsp;слов на другом компьютере. У каждого устройства свой ключ, и его можно отозвать в любой момент.</p>
+            <p>Компьютер с папками показывает ссылку-приглашение и код из 4&nbsp;слов. Вставьте ссылку на другом компьютере и введите код. У каждого устройства свой ключ, и его можно отозвать в любой момент.</p>
           </div>
-          <figure class="shot shot--pair">
-            <picture class="shot-main">
-              <source srcset="../assets/app/pair-mac-dark.webp" media="(prefers-color-scheme: dark)" width="800" height="600">
-              <img src="../assets/app/pair-mac-light.webp" width="800" height="600" loading="lazy" decoding="async" alt="Связывание устройства на Mac: ссылка-приглашение с кнопкой копирования и код из 4 слов otter plaza crumb vivid. Одноразовый, 3 попытки.">
-            </picture>
-            <picture class="shot-inset">
-              <source srcset="../assets/app/pair-win-dark.webp" media="(prefers-color-scheme: dark)" width="520" height="380">
-              <img src="../assets/app/pair-win-light.webp" width="520" height="380" loading="lazy" decoding="async" alt="На компьютере с Windows вводится код из 4 слов, для третьего слова показаны подсказки.">
+          <figure class="shot">
+            <picture>
+              <source srcset="../assets/app/code-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="../assets/app/code-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Home PC вводит код из 4 слов с компьютера Office PC, для последнего слова показана подсказка.">
             </picture>
           </figure>
         </li>
@@ -135,8 +134,8 @@
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="../assets/app/browse-dark.webp" media="(prefers-color-scheme: dark)" width="1040" height="636">
-              <img src="../assets/app/browse-light.webp" width="1040" height="636" loading="lazy" decoding="async" alt="Pigeon на Windows: папка Work Mac, ForHome, Reports, четыре файла с размерами и кнопка Get.">
+              <source srcset="../assets/app/browse-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="../assets/app/browse-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Home PC просматривает Office PC, папку ForHome, Reports: три файла с размерами и кнопка Get.">
             </picture>
           </figure>
         </li>
@@ -144,12 +143,25 @@
           <div>
             <span class="num" aria-hidden="true">04</span>
             <h3>Напрямую и с проверкой</h3>
-            <p>Если сеть позволяет, файл идёт напрямую, если нет — через промежуточный сервер. Каждый файл сверяется по SHA&#8209;256, и ничего не перезаписывается.</p>
+            <p>Если сеть позволяет, файл идёт напрямую, если нет — через промежуточный сервер. Каждый файл сверяется по SHA&#8209;256, и ничего не перезаписывается: вторая копия получает новое имя.</p>
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="../assets/app/transfers-dark.webp" media="(prefers-color-scheme: dark)" width="1040" height="636">
-              <img src="../assets/app/transfers-light.webp" width="1040" height="636" loading="lazy" decoding="async" alt="Загрузки на Windows: две в процессе (одна напрямую, одна через промежуточный сервер) и два готовых файла с отметкой SHA-256 verified.">
+              <source srcset="../assets/app/transfers-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="../assets/app/transfers-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Загрузки на Home PC: четыре готовых файла с Office PC, у каждого отметки SHA-256 verified и Direct, один сохранён как новая копия, потому что такое имя уже было.">
+            </picture>
+          </figure>
+        </li>
+        <li class="tour-step">
+          <div>
+            <span class="num" aria-hidden="true">05</span>
+            <h3>В обе стороны, если нужно</h3>
+            <p>Каждая связь работает в одну сторону. Свяжите компьютеры ещё и в обратную, и каждый сможет забирать файлы с другого. Отозвать или забыть устройство можно одним нажатием.</p>
+          </div>
+          <figure class="shot">
+            <picture>
+              <source srcset="../assets/app/devices-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="../assets/app/devices-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Устройства на Office PC: Home PC может забирать файлы с этого компьютера, а этот компьютер — с Home PC. Кнопки Revoke, Browse и Forget и отпечаток каждого устройства.">
             </picture>
           </figure>
         </li>
@@ -168,8 +180,8 @@
           <p>Устройства связываются один раз и подтверждают себя ключами. Не нужно открывать порты или настраивать VPN на работе.</p>
         </li>
         <li>
-          <h3>Разработка в открытую.</h3>
-          <p>Каждый день выходит небольшая работающая часть. С честным рассказом, что сломалось и что дальше.</p>
+          <h3>Открытый код, разработка в открытую.</h3>
+          <p>Код лежит на <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>. Каждый день выходит небольшая работающая часть, с честным рассказом, что сломалось и что дальше.</p>
         </li>
       </ul>
     </section>
@@ -178,20 +190,28 @@
       <h2 id="faq-title" class="kicker">Частые вопросы</h2>
       <div class="faq">
         <details>
-          <summary><span class="q">Это работает только между компьютерами?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Пока да: с рабочего компьютера на домашний. В планах запрашивать файлы с телефона: сначала через Telegram-бота, потом через приложение.</p>
+          <summary><span class="q">На каких компьютерах это работает?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>macOS 11 и новее (Apple Silicon и Intel), Windows 10 и 11 (64-бит) и 64-битный Linux. Любой из них может открывать папки, забирать файлы или и то и другое. В планах запрашивать файлы с телефона: сначала через Telegram-бота, потом через приложение.</p>
+        </details>
+        <details>
+          <summary><span class="q">Почему компьютер предупреждает при установке?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>У беты пока нет цифровой подписи: для неё нужны платные сертификаты Apple и Microsoft, а у Pigeon их пока нет. Поэтому macOS и Windows один раз предупреждают. На <a href="download/index.html#first-open">странице загрузки</a> написано, как пройти это предупреждение и как по SHA-256 убедиться, что файл ровно тот, который мы собрали.</p>
+        </details>
+        <details>
+          <summary><span class="q">Это открытый код?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Да. Весь код открыт: <a href="https://github.com/aliinprod/pigeon" rel="noopener">github.com/aliinprod/pigeon</a>, лицензия MIT или Apache 2.0. Установщики собираются из него в GitHub Actions, у всех на виду.</p>
         </details>
         <details>
           <summary><span class="q">Файлы могут лежать в любой папке?</span><span class="ind" aria-hidden="true"></span></summary>
           <p>Вы сами выбираете, какие папки открыть, и всё, что в них лежит, будет доступно. Весь диск Pigeon никогда не открывает.</p>
         </details>
         <details>
-          <summary><span class="q">Что делает агент на рабочем компьютере?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Это небольшая фоновая программа: она отвечает только вашим связанным устройствам, проверяет, что запрошенный файл лежит в открытой папке, и отправляет его в зашифрованном виде. Ваши файлы она никогда не меняет. Наши тесты пробуют больше 20 приёмов вроде ../, чтобы добраться до файлов за пределами открытой папки, и любое изменение должно отбить их все, прежде чем его примут.</p>
+          <summary><span class="q">Что Pigeon делает на рабочем компьютере?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Отвечает только вашим связанным устройствам, проверяет, что запрошенный файл лежит в открытой папке, и отправляет его в зашифрованном виде. Ваши файлы он никогда не меняет. Наши тесты пробуют больше 20 приёмов вроде ../, чтобы добраться до файлов за пределами открытой папки, и любое изменение должно отбить их все, прежде чем его примут.</p>
         </details>
         <details>
           <summary><span class="q">Мои файлы попадают в облако?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Нет. Файлы остаются на рабочем компьютере, к вам в зашифрованном виде приходит только запрошенный файл. Если напрямую соединиться не получается, он идёт через промежуточный сервер, который видит только зашифрованные байты. В реальном тесте между Mac и Windows-компьютером в двух разных сетях 10 МБ пришли напрямую меньше чем за секунду, а через промежуточный сервер тоже целиком, только медленнее.</p>
+          <p>Нет. Файлы остаются на рабочем компьютере, к вам в зашифрованном виде приходит только запрошенный файл. Если напрямую соединиться не получается, он идёт через бесплатный публичный промежуточный сервер, который видит только зашифрованные байты. В наших передачах напрямую было 17–21 МБ/с, через бесплатный сервер — около 0,05 МБ/с, так что за строгим офисным файрволом большие файлы пока идут медленно.</p>
         </details>
         <details>
           <summary><span class="q">Могут ли мои файлы украсть?</span><span class="ind" aria-hidden="true"></span></summary>
@@ -199,15 +219,15 @@
         </details>
         <details>
           <summary><span class="q">Откуда вы знаете, что это безопасно?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Каждое изменение перед принятием проходит около 40 автоматических тестов на Mac и Windows, среди них попытки взлома и тесты, которые бросают в программу тысячи случайных данных. Каждый файл по прибытии сверяется по отпечатку SHA-256; если отличается хоть один байт, файл отбрасывается. Работа идёт по модели угроз с 28 требованиями безопасности, а каждое изменение проверяется на уязвимые зависимости и утёкшие секреты. Pigeon пока в ранней разработке и ещё не проходил независимый аудит.</p>
+          <p>Каждое изменение перед принятием проходит около 150 автоматических тестов, среди них попытки взлома и тесты, которые бросают в программу тысячи случайных данных. Каждый файл по прибытии сверяется по отпечатку SHA-256; если отличается хоть один байт, файл отбрасывается. Работа идёт по модели угроз с более чем 40 требованиями безопасности, а каждое изменение проверяется на уязвимые зависимости и утёкшие секреты. Pigeon пока в ранней разработке и ещё не проходил независимый аудит.</p>
         </details>
         <details>
           <summary><span class="q">Рабочий компьютер должен быть включён?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Да, пока он должен быть включён и подключён к интернету. Позже хотим добавить возможность заранее отправлять домой файлы, с которыми вы работали.</p>
+          <p>Да, пока он должен быть включён, подключён к интернету и с запущенным Pigeon. Позже хотим добавить возможность заранее отправлять домой файлы, с которыми вы работали.</p>
         </details>
         <details>
           <summary><span class="q">Это бесплатно?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Pigeon пока в ранней разработке. После запуска его можно будет попробовать бесплатно, цены ещё не определены.</p>
+          <p>Да, бета бесплатна. Цены на будущее ещё не определены.</p>
         </details>
       </div>
     </section>
@@ -215,14 +235,17 @@
     <section class="block follow" aria-labelledby="follow-title">
       <p class="series" lang="en">Building Pigeon <span class="logo logo--inline" aria-hidden="true"><img src="../assets/logo.webp" alt=""></span> · Day N</p>
       <h2 id="follow-title">Смотрите, как Pigeon создаётся, день за днём.</h2>
-      <p class="muted">Ранние сборки уже передают настоящие файлы. Шероховатости прилагаются.</p>
-      <a class="btn btn--primary" href="https://x.com/aliinprod" rel="noopener">Следить за разработкой в X</a>
+      <p class="muted">Бета уже передаёт настоящие файлы. Шероховатости прилагаются.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="download/index.html">Скачать бету</a>
+        <a class="btn btn--ghost" href="https://x.com/aliinprod" rel="noopener">Следить за разработкой в X</a>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
     <span>© 2026 Pigeon</span>
-    <span class="credits">Автор: <a href="https://x.com/aliinprod" rel="noopener">@aliinprod</a> <span aria-hidden="true">·</span> <a href="https://caywriter.pages.dev/" rel="noopener">Портфолио</a></span>
+    <span class="credits">Автор: <a href="https://x.com/aliinprod" rel="noopener">@aliinprod</a> <span aria-hidden="true">·</span> <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="https://caywriter.pages.dev/" rel="noopener">Портфолио</a></span>
   </footer>
 </body>
 </html>

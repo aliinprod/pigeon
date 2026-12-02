@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pigeon: your files know the way home</title>
-  <meta name="description" content="Pigeon fetches files from your work computer while you're at home. No VPN, no open ports, no cloud copy. Coming soon, built in public.">
+  <meta name="description" content="Download the Pigeon beta for macOS, Windows and Linux. Fetch files from your work computer while you're at home. No VPN, no open ports, no cloud copy. Free and open source.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
 
@@ -12,15 +12,16 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Pigeon">
+  <meta property="og:url" content="https://flypigeon.pages.dev/">
   <meta property="og:title" content="Pigeon: your files know the way home">
-  <meta property="og:description" content="Fetch files from your work computer while you're at home. No VPN, no open ports, no cloud copy.">
+  <meta property="og:description" content="Download the beta for macOS, Windows and Linux. Fetch files from your work computer at home. No VPN, no open ports, no cloud copy.">
   <meta property="og:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pigeon logo, a white geometric pigeon on black, with the line: Your files know the way home.">
+  <meta property="og:image:alt" content="Pigeon logo, a white geometric pigeon on black, with the line: Your files know the way home. Early beta for macOS, Windows and Linux.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pigeon: your files know the way home">
-  <meta name="twitter:description" content="Fetch files from your work computer while you're at home. No VPN, no open ports, no cloud copy.">
+  <meta name="twitter:description" content="Download the beta for macOS, Windows and Linux. Fetch files from your work computer at home. No VPN, no open ports, no cloud copy.">
   <meta name="twitter:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta name="twitter:site" content="@aliinprod">
 
@@ -54,7 +55,7 @@
         <span aria-hidden="true">·</span>
         <a href="ru/index.html" hreflang="ru" lang="ru">RU</a>
       </nav>
-      <span class="badge"><span class="dot" aria-hidden="true"></span>Coming soon</span>
+      <a class="badge" href="download/index.html"><span class="dot" aria-hidden="true"></span>Beta</a>
     </div>
   </header>
 
@@ -63,10 +64,13 @@
       <span class="logo logo--hero"><img src="assets/logo.webp" alt="Pigeon logo: a geometric pigeon in flight"></span>
       <h1 id="headline">Your files know the way home.</h1>
       <p class="lede">Fetch files from your work computer while you're at home. No VPN, no open ports, no cloud copy.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="https://x.com/aliinprod" rel="noopener">Follow the build on X</a>
-        <a class="btn btn--ghost" href="#how">How it works</a>
+      <p class="dl-label" id="dl-label">Download the beta</p>
+      <div class="actions actions--os" role="group" aria-labelledby="dl-label">
+        <a class="btn btn--primary" href="download/index.html#macos">macOS</a>
+        <a class="btn btn--primary" href="download/index.html#windows">Windows</a>
+        <a class="btn btn--primary" href="download/index.html#linux">Linux</a>
       </div>
+      <p class="fine">Early beta · unsigned builds · free. <a href="download/index.html">What to expect</a></p>
     </section>
 
     <section class="block" id="how" aria-labelledby="how-title">
@@ -75,12 +79,12 @@
         <li>
           <span class="num" aria-hidden="true">01</span>
           <h3>Share a folder at work</h3>
-          <p>A small agent runs on your work computer and shares only the folders you pick. Read&#8209;only.</p>
+          <p>Pigeon runs on your work computer and shares only the folders you pick. Read&#8209;only.</p>
         </li>
         <li>
           <span class="num" aria-hidden="true">02</span>
           <h3>Ask from home</h3>
-          <p>The app on your home PC lists those folders and asks for the file you need.</p>
+          <p>Pigeon on your home computer lists those folders and asks for the file you need.</p>
         </li>
         <li>
           <span class="num" aria-hidden="true">03</span>
@@ -93,20 +97,19 @@
     <section class="block" id="app" aria-labelledby="app-title">
       <h2 id="app-title" class="kicker">A first look at the app</h2>
       <div class="app-intro">
-        <p class="note"><span class="dot" aria-hidden="true"></span>Design preview — the app is coming soon</p>
-        <p class="app-lede">Any of your computers can share folders or get files: Mac and Windows today, Linux coming soon. These screens show a Mac sharing and a Windows PC getting.</p>
+        <p class="app-lede">One app for every computer. Any of them can share folders, get files, or both: Mac, Windows and Linux. These are real screenshots of the Windows app.</p>
       </div>
       <ol class="tour">
         <li class="tour-step">
           <div>
             <span class="num" aria-hidden="true">01</span>
-            <h3>Share a folder</h3>
-            <p>Pick the folders you want to reach from home. They are shared read&#8209;only, and the menu bar shows who got what.</p>
+            <h3>Share, get, or both</h3>
+            <p>Install Pigeon on both computers. On the first start, pick what this one does. Nothing is shared until you pick folders, and they are shared read&#8209;only.</p>
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="assets/app/share-dark.webp" media="(prefers-color-scheme: dark)" width="630" height="480">
-              <img src="assets/app/share-light.webp" width="630" height="480" loading="lazy" decoding="async" alt="Pigeon in the Mac menu bar: online, sharing the folders ForHome and Projects/Q4 read-only, with recent files fetched by Home PC.">
+              <source srcset="assets/app/welcome-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="assets/app/welcome-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Pigeon on Windows, first start: What do you want to do on this PC? Two choices, Share folders from this PC and Get files from another computer.">
             </picture>
           </figure>
         </li>
@@ -114,16 +117,12 @@
           <div>
             <span class="num" aria-hidden="true">02</span>
             <h3>Pair once with a 4&#8209;word code</h3>
-            <p>Send yourself the invite link, then type the 4&#8209;word code on the other computer. Each device gets its own key, and you can revoke it any time.</p>
+            <p>The sharing computer shows an invite link and a 4&#8209;word code. Paste the link on the other computer and type the code. Each device gets its own key, and you can revoke it any time.</p>
           </div>
-          <figure class="shot shot--pair">
-            <picture class="shot-main">
-              <source srcset="assets/app/pair-mac-dark.webp" media="(prefers-color-scheme: dark)" width="800" height="600">
-              <img src="assets/app/pair-mac-light.webp" width="800" height="600" loading="lazy" decoding="async" alt="Pair a device, on the Mac: an invite link to copy, and the 4-word code otter plaza crumb vivid. Single use, 3 tries.">
-            </picture>
-            <picture class="shot-inset">
-              <source srcset="assets/app/pair-win-dark.webp" media="(prefers-color-scheme: dark)" width="520" height="380">
-              <img src="assets/app/pair-win-light.webp" width="520" height="380" loading="lazy" decoding="async" alt="On the Windows PC: typing the 4-word code, with suggestions for the third word.">
+          <figure class="shot">
+            <picture>
+              <source srcset="assets/app/code-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="assets/app/code-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Home PC typing the 4-word code from Office PC, with a suggestion for the last word.">
             </picture>
           </figure>
         </li>
@@ -135,8 +134,8 @@
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="assets/app/browse-dark.webp" media="(prefers-color-scheme: dark)" width="1040" height="636">
-              <img src="assets/app/browse-light.webp" width="1040" height="636" loading="lazy" decoding="async" alt="Pigeon on Windows browsing Work Mac, ForHome, Reports: four files with sizes and a Get button.">
+              <source srcset="assets/app/browse-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="assets/app/browse-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Home PC browsing Office PC, ForHome, Reports: three files with sizes and a Get button.">
             </picture>
           </figure>
         </li>
@@ -144,12 +143,25 @@
           <div>
             <span class="num" aria-hidden="true">04</span>
             <h3>Direct, and verified</h3>
-            <p>The file comes straight from your computer when the network allows, through the relay when it doesn't. Every file is checked with SHA&#8209;256, and nothing gets overwritten.</p>
+            <p>The file comes straight from your computer when the network allows, through the relay when it doesn't. Every file is checked with SHA&#8209;256, and nothing gets overwritten: a second copy gets a new name.</p>
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="assets/app/transfers-dark.webp" media="(prefers-color-scheme: dark)" width="1040" height="636">
-              <img src="assets/app/transfers-light.webp" width="1040" height="636" loading="lazy" decoding="async" alt="Transfers on Windows: two downloads in progress, one Direct and one through the relay, and two finished files marked SHA-256 verified.">
+              <source srcset="assets/app/transfers-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="assets/app/transfers-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Transfers on Home PC: four finished files from Office PC, each marked SHA-256 verified and Direct, one saved as a new copy because the name already existed.">
+            </picture>
+          </figure>
+        </li>
+        <li class="tour-step">
+          <div>
+            <span class="num" aria-hidden="true">05</span>
+            <h3>Both ways, if you want</h3>
+            <p>Each pairing works one way. Pair the other way round too, and each computer can get files from the other. Revoke or forget a device in one click.</p>
+          </div>
+          <figure class="shot">
+            <picture>
+              <source srcset="assets/app/devices-dark.webp" media="(prefers-color-scheme: dark)" width="1100" height="700">
+              <img src="assets/app/devices-light.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Devices on Office PC: Home PC can get files from this PC, and this PC can get files from Home PC, with Revoke, Browse and Forget buttons and each device's fingerprint.">
             </picture>
           </figure>
         </li>
@@ -168,8 +180,8 @@
           <p>Devices pair once and prove who they are with keys. No ports to open, no VPN to set up at work.</p>
         </li>
         <li>
-          <h3>Built in public.</h3>
-          <p>Every day ships a small, working slice, with what broke and what's next.</p>
+          <h3>Open source, built in public.</h3>
+          <p>The code is on <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>. Every day ships a small, working slice, with what broke and what's next.</p>
         </li>
       </ul>
     </section>
@@ -178,20 +190,28 @@
       <h2 id="faq-title" class="kicker">FAQ</h2>
       <div class="faq">
         <details>
-          <summary><span class="q">Is it only computer to computer?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Today, yes: from your work computer to your home computer. Asking for a file from your phone is planned, first through a Telegram bot, later a phone app.</p>
+          <summary><span class="q">Which computers does it work on?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>macOS 11 or later (Apple Silicon and Intel), Windows 10 and 11 (64-bit), and 64-bit Linux. Any of them can share, get, or both. Asking for a file from your phone is planned, first through a Telegram bot, later a phone app.</p>
+        </details>
+        <details>
+          <summary><span class="q">Why does my computer warn me when I install it?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>The beta isn't signed yet: signing needs paid Apple and Microsoft certificates, and Pigeon doesn't have them yet. So macOS and Windows warn you once. The <a href="download/index.html#first-open">download page</a> shows how to get past it, and how to check with SHA-256 that the file is exactly the one we built.</p>
+        </details>
+        <details>
+          <summary><span class="q">Is it open source?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Yes. All the code is public at <a href="https://github.com/aliinprod/pigeon" rel="noopener">github.com/aliinprod/pigeon</a>, under the MIT or Apache 2.0 license. The installers are built from it by GitHub Actions, in the open.</p>
         </details>
         <details>
           <summary><span class="q">Can my files be in any folder?</span><span class="ind" aria-hidden="true"></span></summary>
           <p>You choose which folders to share, and everything inside them is available. Pigeon never opens your whole disk.</p>
         </details>
         <details>
-          <summary><span class="q">What does the agent on my work computer do?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>It's a small background app that answers only your paired devices, checks that each requested file is inside a shared folder, and sends it encrypted. It never changes your files. Our tests try more than 20 tricks, like ../, to reach files outside the shared folder, and every change must refuse all of them before it can be merged.</p>
+          <summary><span class="q">What does Pigeon do on my work computer?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>It answers only your paired devices, checks that each requested file is inside a shared folder, and sends it encrypted. It never changes your files. Our tests try more than 20 tricks, like ../, to reach files outside the shared folder, and every change must refuse all of them before it can be merged.</p>
         </details>
         <details>
           <summary><span class="q">Do my files go to a cloud?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>No. Your files stay on your work computer, and only the file you ask for travels to you, encrypted. If a direct connection isn't possible, it passes through a relay server that sees only encrypted bytes. In a real test between a Mac and a Windows PC on two different networks, 10 MB arrived directly in under a second, and through the relay it also arrived intact, just slower.</p>
+          <p>No. Your files stay on your work computer, and only the file you ask for travels to you, encrypted. If a direct connection isn't possible, it passes through a free public relay that sees only encrypted bytes. In our own transfers the direct path ran at 17 to 21 MB/s, the free relay at about 0.05 MB/s, so a strict office firewall can make big files slow for now.</p>
         </details>
         <details>
           <summary><span class="q">Can someone steal my files?</span><span class="ind" aria-hidden="true"></span></summary>
@@ -199,15 +219,15 @@
         </details>
         <details>
           <summary><span class="q">How do you know it's secure?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Every change runs about 40 automated tests on Mac and Windows before it can be merged, including break-in attempts and tests that throw thousands of random inputs at the parsers. Every file is checked with a SHA-256 fingerprint on arrival; if a single byte differs, the file is discarded. A threat model with 28 security requirements guides the work, and every change is scanned for vulnerable dependencies and leaked secrets. Pigeon is still early and has not been independently audited yet.</p>
+          <p>Every change runs about 150 automated tests before it can be merged, including break-in attempts and tests that throw thousands of random inputs at the parsers. Every file is checked with a SHA-256 fingerprint on arrival; if a single byte differs, the file is discarded. A threat model with more than 40 security requirements guides the work, and every change is scanned for vulnerable dependencies and leaked secrets. Pigeon is still early and has not been independently audited yet.</p>
         </details>
         <details>
           <summary><span class="q">Does my work computer need to be on?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Yes, for now it has to be on and online. Later we'd like to send the files you worked on home ahead of time.</p>
+          <p>Yes, for now it has to be on, online, and running Pigeon. Later we'd like to send the files you worked on home ahead of time.</p>
         </details>
         <details>
           <summary><span class="q">Is it free?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Pigeon is in early development. It will be free to try when it launches; pricing isn't decided yet.</p>
+          <p>Yes, the beta is free. Pricing for later isn't decided yet.</p>
         </details>
       </div>
     </section>
@@ -215,14 +235,17 @@
     <section class="block follow" aria-labelledby="follow-title">
       <p class="series">Building Pigeon <span class="logo logo--inline" aria-hidden="true"><img src="assets/logo.webp" alt=""></span> · Day N</p>
       <h2 id="follow-title">Watch it get built, one day at a time.</h2>
-      <p class="muted">Early builds already move real files. Rough edges included.</p>
-      <a class="btn btn--primary" href="https://x.com/aliinprod" rel="noopener">Follow the build on X</a>
+      <p class="muted">The beta already moves real files. Rough edges included.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="download/index.html">Download the beta</a>
+        <a class="btn btn--ghost" href="https://x.com/aliinprod" rel="noopener">Follow the build on X</a>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
     <span>© 2026 Pigeon</span>
-    <span class="credits">Built by <a href="https://x.com/aliinprod" rel="noopener">@aliinprod</a> <span aria-hidden="true">·</span> <a href="https://caywriter.pages.dev/" rel="noopener">Portfolio</a></span>
+    <span class="credits">Built by <a href="https://x.com/aliinprod" rel="noopener">@aliinprod</a> <span aria-hidden="true">·</span> <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="https://caywriter.pages.dev/" rel="noopener">Portfolio</a></span>
   </footer>
 </body>
 </html>
