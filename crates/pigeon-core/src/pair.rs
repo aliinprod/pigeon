@@ -16,7 +16,10 @@ use anyhow::{Context, Result, bail};
 use data_encoding::BASE32_NOPAD;
 use hkdf::Hkdf;
 use hmac::{Hmac, KeyInit, Mac};
-use iroh::{Endpoint, EndpointAddr, EndpointId, endpoint::Connection};
+use iroh::{
+    Endpoint, EndpointAddr, EndpointId,
+    endpoint::{Connection, ConnectionError},
+};
 use serde::{Deserialize, Serialize};
 use sha2::Sha256;
 use spake2::{Ed25519Group, Identity, Password, Spake2};
@@ -409,17 +412,65 @@ async fn step<T>(fut: impl Future<Output = Result<T>>) -> Result<T> {
         .context("pairing step timed out")?
 }
 
+/// Waits between tries when the agent closes a pairing connection with BUSY.
+/// The agent allows one pairing connection per device (W-2) and holds that
+/// slot until it sees the previous connection's close, which can arrive a
+/// moment after a new attempt. It gives up on a lingering one after 2 s, so
+/// these waits (3.1 s in total) cover it.
+const BUSY_BACKOFF: [Duration; 5] = [
+    Duration::from_millis(100),
+    Duration::from_millis(200),
+    Duration::from_millis(400),
+    Duration::from_millis(800),
+    Duration::from_millis(1600),
+];
+
 async fn pair_inner(endpoint: &Endpoint, link: &InviteLink, code: &PairingCode) -> Result<Paired> {
+    for wait in BUSY_BACKOFF {
+        match pair_once(endpoint, link, code).await {
+            Err(Attempt::Busy) => tokio::time::sleep(wait).await,
+            Err(Attempt::Failed(e)) => return Err(e),
+            Ok(paired) => return Ok(paired),
+        }
+    }
+    match pair_once(endpoint, link, code).await {
+        Err(Attempt::Busy) => bail!(
+            "the agent is busy with another pairing connection from this device; try again in a moment"
+        ),
+        Err(Attempt::Failed(e)) => Err(e),
+        Ok(paired) => Ok(paired),
+    }
+}
+
+enum Attempt {
+    /// The agent closed the connection with BUSY before looking at it.
+    Busy,
+    Failed(anyhow::Error),
+}
+
+async fn pair_once(
+    endpoint: &Endpoint,
+    link: &InviteLink,
+    code: &PairingCode,
+) -> std::result::Result<Paired, Attempt> {
     let conn = endpoint
         .connect(link.addr.clone(), crate::PAIR_ALPN)
         .await
         .context(
             "could not pair: either `pigeon-agent share` is not running, or this invite \
              expired, was already used, or was replaced. Make a new one with `pigeon-agent pair`",
-        )?;
+        )
+        .map_err(Attempt::Failed)?;
     let result = pair_on(&conn, endpoint.id(), link, code).await;
+    let busy = matches!(
+        conn.close_reason(),
+        Some(ConnectionError::ApplicationClosed(c)) if c.error_code == crate::agent::close::BUSY.into()
+    );
     conn.close(0u32.into(), b"done");
-    result
+    match result {
+        Err(_) if busy => Err(Attempt::Busy),
+        other => other.map_err(Attempt::Failed),
+    }
 }
 
 async fn pair_on(
