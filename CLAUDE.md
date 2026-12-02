@@ -1,6 +1,6 @@
 # Pigeon
 
-Pigeon lets you fetch files from your work Mac while you are at home on Windows (and later any OS), with no open ports. Tagline: "Your files know the way home." Global product, English UI and docs. Built in public on X ("Building Pigeon · Day N"). Monetization is out of scope for now. v1 does not need to be perfect; ship small, working slices daily.
+Pigeon lets you fetch files from your work Mac while you are at home on Windows (and later any OS), with no open ports. Tagline: "Your files know the way home." Global product, English UI and docs. Built in public on X ("Building Pigeon · Day N"). Monetization: research only (Compass); no paid features without owner approval. v1 does not need to be perfect; ship small, working slices daily.
 
 ## How it works (one paragraph)
 A small **Agent** runs on the Mac and shares only folders the owner picks. The **App** on the home PC asks for files. Both connect *outward* to a **relay** (iroh), which introduces them so they can talk directly over QUIC; if a firewall blocks that, the relay forwards end-to-end-encrypted bytes it cannot read. Devices are paired once (QR / ticket) and identified by Ed25519 keys. Files stay on the Mac; fetched copies land on the home PC.
@@ -20,6 +20,7 @@ A small **Agent** runs on the Mac and shares only folders the owner picks. The *
 | Warden (`.claude/agents/warden.md`) | Security engineer: threat model, security requirements, design reviews before code, supply-chain and fuzzing in CI. Can block a PR on high/critical findings. | Docs current, security CI green, findings with severity and tests. |
 | Proof (`.claude/agents/proof.md`) | Verifier: turns risks into automated tests, reviews every PR, can reject. | All gate tests green; written verdict on the PR. |
 | Frame (`.claude/agents/frame.md`) | Promo videos for X/LinkedIn in promo/ (Remotion). | MP4 renders + contact sheet; every number sourced. |
+| Compass (`.claude/agents/compass.md`) | Growth and business strategy in docs/strategy/: market, positioning, users, monetization. | Sourced report, verdict, 30/60/90 plan. |
 
 Trust ladder: owner watches every result → bots verify themselves → bots run in parallel → nightly runs. Add bots only after the previous one is trusted.
 
