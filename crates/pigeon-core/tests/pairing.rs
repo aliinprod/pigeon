@@ -385,6 +385,69 @@ async fn a_new_invite_replaces_the_old_one() {
     shutdown(s).await;
 }
 
+/// Stress for the race behind the flaky `a_new_invite_replaces_the_old_one`:
+/// after a refusal the agent still holds this device's pairing slot until it
+/// sees the client's close, so a pairing started right away could be closed
+/// with BUSY. `pair` must ride over that and still pair, every time.
+#[tokio::test(flavor = "multi_thread")]
+async fn pairing_right_after_a_refusal_works_every_time() {
+    let s = setup_with(ServeOptions::default(), false).await;
+    for round in 0..50 {
+        let (old, old_code) = Invite::new(DEFAULT_TTL, pair::now_secs(), None).unwrap();
+        let old_link = old.link(s.addr.clone());
+        s.agent.offer_invite(old);
+        let (invite, code) = Invite::new(DEFAULT_TTL, pair::now_secs(), None).unwrap();
+        let link = invite.link(s.addr.clone());
+        s.agent.offer_invite(invite);
+        let err = within(pair::pair(&s.client, &old_link, &old_code))
+            .await
+            .unwrap_err();
+        assert!(
+            format!("{err:#}").contains("no active invite"),
+            "round {round}: {err:#}"
+        );
+        if let Err(e) = within(pair::pair(&s.client, &link, &code)).await {
+            panic!("round {round}: {e:#}");
+        }
+    }
+    shutdown(s).await;
+}
+
+/// The same race made deterministic: the refused connection is still open
+/// (the agent has not seen its close yet) when the next pairing starts. The
+/// agent closes that one with BUSY (W-2 is kept); `pair` retries and pairs.
+#[tokio::test(flavor = "multi_thread")]
+async fn pairing_waits_out_a_refused_connection_still_closing() {
+    let (s, link, code) = with_invite().await;
+    let conn = within(s.client.connect(s.addr.clone(), PAIR_ALPN))
+        .await
+        .unwrap();
+    let (mut send, mut recv) = conn.open_bi().await.unwrap();
+    let start = PairStart {
+        version: PAIR_VERSION,
+        invite_id: [0u8; 16],
+        msg_a: vec![0; 33],
+    };
+    write_frame(&mut send, &start).await.unwrap();
+    let reply: AgentMsg = within(read_frame_max(&mut recv, MAX_PAIR_FRAME))
+        .await
+        .unwrap();
+    assert!(matches!(reply, AgentMsg::Refused(_)), "{reply:?}");
+    // Close it only a little later, while the real pairing is already going.
+    let closer = tokio::spawn(async move {
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        conn.close(0u32.into(), b"done");
+    });
+    let started = Instant::now();
+    within(pair::pair(&s.client, &link, &code)).await.unwrap();
+    println!(
+        "paired {:?} after a refusal still closing",
+        started.elapsed()
+    );
+    closer.await.unwrap();
+    shutdown(s).await;
+}
+
 /// Starts a raw handshake for `invite_id` from `ep` and returns the streams
 /// right after the agent's `Reply` (one attempt used, lock held).
 async fn start_raw_handshake(
