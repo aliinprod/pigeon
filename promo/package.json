@@ -5,6 +5,11 @@
   "description": "Pigeon promo videos (Remotion)",
   "scripts": {
     "studio": "remotion studio src/index.ts",
+    "demo:16x9": "remotion render src/index.ts Demo16x9 out/pigeon-demo-16x9.mp4 --codec=h264 --crf=20 --x264-preset=slow",
+    "demo:9x16": "remotion render src/index.ts Demo9x16 out/pigeon-demo-9x16.mp4 --codec=h264 --crf=20 --x264-preset=slow",
+    "demo": "npm run demo:16x9 && npm run demo:9x16",
+    "demo:contact": "remotion still src/index.ts DemoContact16x9 out/demo-contact-16x9.png && remotion still src/index.ts DemoContact9x16 out/demo-contact-9x16.png",
+    "demo:stills": "node scripts/contact-sheet.mjs demo-16x9 && node scripts/contact-sheet.mjs demo-9x16",
     "render:16x9": "remotion render src/index.ts Promo16x9 out/pigeon-promo-16x9.mp4 --codec=h264",
     "render:1x1": "remotion render src/index.ts Promo1x1 out/pigeon-promo-1x1.mp4 --codec=h264",
     "render": "npm run render:16x9 && npm run render:1x1",

@@ -13,15 +13,15 @@ import { loadFont as loadGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
 
-const grotesk = loadGrotesk("normal", { weights: ["500", "700"], subsets: ["latin"] }).fontFamily;
-const inter = loadInter("normal", { weights: ["400", "500", "600"], subsets: ["latin"] }).fontFamily;
-const mono = loadMono("normal", { weights: ["400", "600"], subsets: ["latin"] }).fontFamily;
+export const grotesk = loadGrotesk("normal", { weights: ["500", "700"], subsets: ["latin"] }).fontFamily;
+export const inter = loadInter("normal", { weights: ["400", "500", "600"], subsets: ["latin"] }).fontFamily;
+export const mono = loadMono("normal", { weights: ["400", "600"], subsets: ["latin"] }).fontFamily;
 
 // Brand tokens (brand/BRAND.md)
-const INK = "#0B0B0B";
-const PAPER = "#FFFFFF";
-const SIGNAL = "#FF5A1F";
-const MIST = "#8A8F98";
+export const INK = "#0B0B0B";
+export const PAPER = "#FFFFFF";
+export const SIGNAL = "#FF5A1F";
+export const MIST = "#8A8F98";
 
 // Scene timeline, in frames at 30 fps.
 const T = {
@@ -43,8 +43,8 @@ export const PROMO_FRAMES = T.end[1];
 
 // Scene-local frame. Scenes read it from context so the contact sheet can render any
 // frame of the promo inside one still (Remotion's own Sequence follows the real timeline).
-const FrameCtx = React.createContext<number | null>(null);
-const useF = (): number => {
+export const FrameCtx = React.createContext<number | null>(null);
+export const useF = (): number => {
   const real = useCurrentFrame();
   const local = React.useContext(FrameCtx);
   return local ?? real;
@@ -53,7 +53,7 @@ const useF = (): number => {
 // Lets the contact sheet render the promo at its real size inside small tiles.
 export const SizeContext = React.createContext<{ width: number; height: number } | null>(null);
 
-const useLayout = () => {
+export const useLayout = () => {
   const cfg = useVideoConfig();
   const ctx = React.useContext(SizeContext);
   const width = ctx?.width ?? cfg.width;
@@ -64,17 +64,17 @@ const useLayout = () => {
   return { width, height, wide, u };
 };
 
-const enter = (frame: number, fps: number, delay = 0, damping = 18) =>
+export const enter = (frame: number, fps: number, delay = 0, damping = 18) =>
   spring({ frame: frame - delay, fps, config: { damping, stiffness: 140, mass: 0.8 } });
 
 // Fake motion blur: blur proportional to how fast a spring is moving.
-const speedBlur = (frame: number, fps: number, delay: number, k = 120) => {
+export const speedBlur = (frame: number, fps: number, delay: number, k = 120) => {
   const v = Math.abs(enter(frame, fps, delay) - enter(frame - 1, fps, delay));
   return Math.min(14, Math.max(0, v * k - 0.8));
 };
 
 // Fade + blur out over the last `n` frames of a scene.
-const useExit = (duration: number, n = 7) => {
+export const useExit = (duration: number, n = 7) => {
   const frame = useF();
   const t = interpolate(frame, [duration - n, duration], [0, 1], {
     extrapolateLeft: "clamp",
@@ -86,7 +86,7 @@ const useExit = (duration: number, n = 7) => {
 
 /* ---------- backgrounds ---------- */
 
-const DarkBg: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+export const DarkBg: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
       background: `radial-gradient(1200px 800px at 75% 20%, #26262a 0%, rgba(11,11,11,0) 60%),
@@ -97,7 +97,7 @@ const DarkBg: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
   </AbsoluteFill>
 );
 
-const LightBg: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+export const LightBg: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
       background: `radial-gradient(1100px 800px at 85% 10%, #FFF1EA 0%, rgba(255,255,255,0) 55%),
@@ -110,7 +110,7 @@ const LightBg: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
 
 /* ---------- logo (bird cropped out of the padded square webp) ---------- */
 
-const Logo: React.FC<{ w: number; dark?: boolean }> = ({ w, dark }) => {
+export const Logo: React.FC<{ w: number; dark?: boolean }> = ({ w, dark }) => {
   // Bird occupies roughly x 230..1040, y 290..845 of the 1254 px source.
   const s = w / 810;
   return (
@@ -132,9 +132,9 @@ const Logo: React.FC<{ w: number; dark?: boolean }> = ({ w, dark }) => {
 
 /* ---------- kinetic words ---------- */
 
-type Word = string | { text: string; hi?: boolean; chip?: React.ReactNode };
+export type Word = string | { text: string; hi?: boolean; chip?: React.ReactNode };
 
-const Words: React.FC<{
+export const Words: React.FC<{
   words: Word[];
   size: number;
   color?: string;
@@ -207,7 +207,7 @@ const Words: React.FC<{
   );
 };
 
-const Chip: React.FC<{ size: number; dark?: boolean; children: React.ReactNode }> = ({ size, dark, children }) => (
+export const Chip: React.FC<{ size: number; dark?: boolean; children: React.ReactNode }> = ({ size, dark, children }) => (
   <span
     style={{
       display: "inline-flex",
@@ -225,21 +225,21 @@ const Chip: React.FC<{ size: number; dark?: boolean; children: React.ReactNode }
   </span>
 );
 
-const FileIcon: React.FC<{ s: number; color: string }> = ({ s, color }) => (
+export const FileIcon: React.FC<{ s: number; color: string }> = ({ s, color }) => (
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.8} strokeLinejoin="round">
     <path d="M6 2.8h8l4.2 4.2V21.2H6z" />
     <path d="M14 2.8V7h4.2" />
   </svg>
 );
 
-const LockIcon: React.FC<{ s: number; color: string }> = ({ s, color }) => (
+export const LockIcon: React.FC<{ s: number; color: string }> = ({ s, color }) => (
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round">
     <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
     <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
   </svg>
 );
 
-const FolderIcon: React.FC<{ s: number; color: string }> = ({ s, color }) => (
+export const FolderIcon: React.FC<{ s: number; color: string }> = ({ s, color }) => (
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.8} strokeLinejoin="round">
     <path d="M3 6.5h6.5l2 2.2H21V19H3z" />
   </svg>
@@ -597,7 +597,7 @@ const PairScene: React.FC<{ duration: number }> = ({ duration }) => {
   );
 };
 
-const Cursor: React.FC<{ size: number; press: number }> = ({ size, press }) => (
+export const Cursor: React.FC<{ size: number; press: number }> = ({ size, press }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" style={{ transform: `scale(${1 - press * 0.18})`, transformOrigin: "10% 10%", filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.3))" }}>
     <path d="M4 2.5 L4 19 L8.4 15 L11.2 21.3 L14 20.1 L11.3 13.9 L17.3 13.6 Z" fill={INK} stroke={PAPER} strokeWidth={1.4} strokeLinejoin="round" />
   </svg>
