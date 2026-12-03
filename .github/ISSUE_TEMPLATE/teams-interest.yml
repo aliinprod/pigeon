@@ -1,0 +1,44 @@
+name: "Interest: Pigeon for teams"
+description: "Tell us you'd use Pigeon to send big files to your teammates. Not built yet. This issue is public."
+title: "[Teams interest] "
+labels: ["interest:teams"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Pigeon for teams is not built yet.** Your answers help us decide whether, and how, to build it.
+
+        **This issue is public.** Anyone on the internet can read what you write here, and it stays on GitHub. Don't include company secrets, internal file names or anything private. There are no prices yet, and nothing here signs you up for anything.
+  - type: dropdown
+    id: team-size
+    attributes:
+      label: Team size
+      description: How many people would use Pigeon together?
+      options:
+        - "2–3"
+        - "4–5"
+        - "6–10"
+        - "More than 10"
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: What files do you send, and how big?
+      description: "For example: video edits, 5–40 GB each, a few times a week."
+    validations:
+      required: true
+  - type: textarea
+    id: current-tools
+    attributes:
+      label: What do you use now?
+      description: "For example: Google Drive, WeTransfer, a NAS, USB drives. What bothers you about it?"
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact (optional)
+      description: "Only if you want us to reach you outside GitHub. It will be public. Usually not needed: we reply in this issue."
+    validations:
+      required: false
