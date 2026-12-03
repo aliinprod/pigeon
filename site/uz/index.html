@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pigeon: fayllaringiz uyga yo‘lni o‘zi topadi</title>
-  <meta name="description" content="Pigeon beta versiyasini macOS, Windows va Linux uchun yuklab oling. Ish kompyuteringizdagi fayllarni uydan turib oling. VPN’siz, port ochmasdan va bulutga yuklamasdan. Bepul, kodi ochiq.">
+  <title>Pigeon: boshqa kompyuteringizdagi istalgan faylni oling</title>
+  <meta name="description" content="Boshqa kompyuteringizdagi istalgan faylni oling. Bulutsiz, VPN’siz va faylni oldindan o‘zingizga yubormasdan. macOS, Windows va Linux uchun bepul, kodi ochiq beta. Akkaunt kerak emas.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
 
@@ -13,18 +13,17 @@
   <meta property="og:locale" content="uz_UZ">
   <meta property="og:site_name" content="Pigeon">
   <meta property="og:url" content="https://flypigeon.pages.dev/uz/">
-  <meta property="og:title" content="Pigeon: fayllaringiz uyga yo‘lni o‘zi topadi">
-  <meta property="og:description" content="Beta versiyani macOS, Windows va Linux uchun yuklab oling. Ish kompyuteringizdagi fayllarni uydan turib oling. VPN’siz, port ochmasdan va bulutga yuklamasdan.">
+  <meta property="og:title" content="Pigeon: boshqa kompyuteringizdagi istalgan faylni oling">
+  <meta property="og:description" content="Bulut yo‘q. VPN yo‘q. Faylni avval o‘zingizga yuborish ham shart emas. macOS, Windows va Linux uchun bepul, kodi ochiq beta.">
   <meta property="og:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pigeon logotipi, qora fonda oq geometrik kaptar va yozuv: Your files know the way home. macOS, Windows va Linux uchun erta beta.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pigeon: fayllaringiz uyga yo‘lni o‘zi topadi">
-  <meta name="twitter:description" content="Beta versiyani macOS, Windows va Linux uchun yuklab oling. Ish kompyuteringizdagi fayllarni uydan turib oling. VPN’siz, port ochmasdan va bulutga yuklamasdan.">
+  <meta name="twitter:title" content="Pigeon: boshqa kompyuteringizdagi istalgan faylni oling">
+  <meta name="twitter:description" content="Bulut yo‘q. VPN yo‘q. Faylni avval o‘zingizga yuborish ham shart emas. macOS, Windows va Linux uchun bepul, kodi ochiq beta.">
   <meta name="twitter:image" content="https://flypigeon.pages.dev/assets/og.png">
   <meta name="twitter:site" content="@aliinprod">
-
 
   <link rel="alternate" hreflang="en" href="https://flypigeon.pages.dev/">
   <link rel="alternate" hreflang="uz" href="https://flypigeon.pages.dev/uz/">
@@ -60,51 +59,213 @@
   </header>
 
   <main id="main">
+    <!-- 1. Hero -->
     <section class="hero" aria-labelledby="headline">
-      <span class="logo logo--hero"><img src="../assets/logo.webp" alt="Pigeon logotipi: uchib ketayotgan geometrik kaptar"></span>
-      <h1 id="headline">Fayllaringiz uyga yo‘lni o‘zi topadi.</h1>
-      <p class="lede">Ish kompyuteringizdagi fayllarni uydan turib oling. VPN’siz, port ochmasdan va bulutga yuklamasdan.</p>
-      <p class="dl-label" id="dl-label">Beta versiyani yuklab oling</p>
+      <figure class="flight" role="img" aria-label="Kaptar faylni boshqa kompyuteringizdan oldingizdagi kompyuterga olib uchadi.">
+        <svg class="flight-art" viewBox="0 0 560 162" aria-hidden="true" focusable="false">
+          <rect class="dev" x="30" y="52" width="104" height="66" rx="6"/>
+          <path class="dev" d="M14 126h136l-8 10H22z"/>
+          <rect class="file" x="70" y="72" width="24" height="30" rx="3"/>
+          <path class="arc" d="M120 70 Q280 -20 440 70"/>
+          <rect class="dev" x="420" y="44" width="124" height="80" rx="6"/>
+          <path class="dev" d="M470 124v12M452 138h56"/>
+          <rect class="file file--arrive" x="470" y="69" width="24" height="30" rx="3"/>
+          <text class="cap" x="82" y="158" text-anchor="middle">boshqa kompyuter</text>
+          <text class="cap" x="482" y="158" text-anchor="middle">siz</text>
+        </svg>
+        <span class="flight-track" aria-hidden="true">
+          <span class="flight-x"><span class="flight-y"><span class="bird">
+            <span class="logo"><img src="../assets/logo.webp" alt=""></span>
+          </span></span></span>
+        </span>
+      </figure>
+
+      <h1 id="headline">Boshqa kompyuterdagi istalgan faylni oling.</h1>
+      <p class="lede">Bulut yo‘q. VPN yo‘q. Faylni avval o‘zingizga yuborish ham shart emas.</p>
+
+      <p class="dl-label" id="dl-label">Bepul betani yuklab oling</p>
       <div class="actions actions--os" role="group" aria-labelledby="dl-label">
         <a class="btn btn--primary" href="download/index.html#macos">macOS</a>
         <a class="btn btn--primary" href="download/index.html#windows">Windows</a>
         <a class="btn btn--primary" href="download/index.html#linux">Linux</a>
       </div>
-      <p class="fine">Erta beta · raqamli imzosiz · bepul. <a href="download/index.html">Nimalarni bilish kerak</a></p>
+      <a class="see-how" href="#how">Qanday ishlashini ko‘ring <span aria-hidden="true">↓</span></a>
+      <p class="fine">Bepul · kodi ochiq · akkauntsiz. Erta beta, raqamli imzosiz. <a href="download/index.html">Nimalarni bilish kerak</a></p>
     </section>
 
+    <!-- 2. The problem -->
+    <section class="block problem" aria-labelledby="problem-title">
+      <h2 class="kicker">Muammo</h2>
+      <p class="statement" id="problem-title">Fayl boshqa kompyuterda qolib ketdi.</p>
+      <ul class="pains">
+        <li>Shunda uni Telegram’da o‘zingizga yuborasiz, «Saqlangan xabarlar» esa keraksiz narsalar omboriga aylanadi.</li>
+        <li>Yoki pochta orqali o‘zingizga yuborasiz, lekin fayl juda katta chiqadi.</li>
+        <li>Yoki umuman yuborishni unutgansiz va endi ertagacha kutasiz.</li>
+      </ul>
+      <p class="answer">Pigeon bilan hech narsani oldindan yuborish shart emas. Kerak bo‘lganda borib olasiz.</p>
+    </section>
+
+    <!-- 3. Why Pigeon -->
+    <section class="block" id="why" aria-labelledby="why-title">
+      <h2 id="why-title" class="kicker">Nega Pigeon</h2>
+      <ul class="why">
+        <li>
+          <h3>Oldindan hech narsa yuborilmaydi.</h3>
+          <p>Unutdingizmi? Muammo emas. Pigeon’ni oching, faylni boshqa kompyuterdan toping va Get’ni bosing.</p>
+        </li>
+        <li>
+          <h3>Fayl hajmiga cheklov yo‘q.</h3>
+          <p>Pigeon hech qanday cheklov qo‘ymaydi. To‘g‘ridan-to‘g‘ri ulanishda katta video ham PDF kabi keladi.</p>
+        </li>
+        <li>
+          <h3>Akkaunt va ro‘yxatdan o‘tish yo‘q.</h3>
+          <p>Pochta ham, parol ham kerak emas. Kompyuterlaringiz bir-birini o‘z kalitlari orqali taniydi.</p>
+        </li>
+        <li>
+          <h3>Bulutda nusxa qolmaydi.</h3>
+          <p>Fayllaringiz o‘z kompyuteringizda qoladi. Faqat siz so‘ragan fayl yo‘lga chiqadi, boshidan oxirigacha shifrlangan holda.</p>
+        </li>
+        <li>
+          <h3>Istalgan tarmoqda ishlaydi.</h3>
+          <p>Uy, ishxona, kafe, telefondagi hotspot. Routerni sozlash, port ochish yoki VPN kerak emas.</p>
+        </li>
+        <li>
+          <h3>Bepul va kodi ochiq.</h3>
+          <p>MIT yoki Apache 2.0. Kodni <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>’da o‘qing yoki o‘zingiz yig‘ing.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. Real numbers -->
+    <section class="block" id="numbers" aria-labelledby="numbers-title">
+      <h2 id="numbers-title" class="kicker">Haqiqiy raqamlar</h2>
+      <ul class="stats">
+        <li>
+          <p class="stat"><span class="stat-big">50&nbsp;MiB 2,44&nbsp;soniyada</span></p>
+          <p>Ishxonadagi Mac’dan uydagi kompyuterga, ikki xil tarmoq, to‘g‘ridan-to‘g‘ri. 21,5 MB/s, SHA&#8209;256 mos keldi. 2026-yil 23-noyabrda o‘lchangan.</p>
+        </li>
+        <li>
+          <p class="stat"><span class="stat-big">4 so‘z</span></p>
+          <p>Ikki kompyuterni bir marta ulash uchun. Keyin hech qanday kod yoki havola kerak emas. Ikki tomonga ham sinalgan: ishxonadagi Mac va uydagi kompyuter.</p>
+        </li>
+        <li>
+          <p class="stat"><span class="stat-big">1 kalit</span></p>
+          <p>Har bir kompyuterga. Har bir ulangan qurilmaning o‘z kaliti bor, shuning uchun bittasini boshqalariga tegmasdan bekor qila olasiz.</p>
+        </li>
+      </ul>
+      <p class="honest"><span class="dot" aria-hidden="true"></span>Zaif joyi: qattiq firewall to‘g‘ridan-to‘g‘ri yo‘lni to‘sib qo‘ysa, fayllar bepul ommaviy oraliq server orqali o‘tadi va bu sekin: sinovlarimizda taxminan 0,05&nbsp;MB/s.</p>
+    </section>
+
+    <!-- 5. Comparison -->
+    <section class="block" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title" class="kicker">Pigeon va siz hozir ishlatadigan vositalar</h2>
+      <p class="section-lede">Halol taqqoslash. Bu vositalarning ko‘pi o‘z ishini a’lo bajaradi. Mana ular aynan shu ishni qanday uddalaydi: boshqa kompyuterdagi faylni olish.</p>
+      <p class="scroll-hint" aria-hidden="true">Barcha vositalarni ko‘rish uchun jadvalni suring →</p>
+      <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table class="compare">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col" class="us">Pigeon</th>
+              <th scope="col">O‘zingizga yuborish <span>Telegram, pochta</span></th>
+              <th scope="col">Bulutli disk <span>Drive, Dropbox</span></th>
+              <th scope="col">Tailscale <span>yoki boshqa VPN</span></th>
+              <th scope="col">Syncthing</th>
+              <th scope="col">AirDrop <span>LocalSend</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Oldindan yuborilmagan faylni olish</th>
+              <td class="us">Ha</td>
+              <td>Yo‘q, avval o‘zingiz yuborasiz</td>
+              <td>Faqat o‘sha papka allaqachon sinxronlansa</td>
+              <td>Ha, fayl almashish (SMB yoki SSH) sozlangandan keyin</td>
+              <td>Ha, agar o‘sha papka sinxronlangan bo‘lsa</td>
+              <td>Yo‘q, kimdir uni boshqa kompyuterdan yuborishi kerak</td>
+            </tr>
+            <tr>
+              <th scope="row">Fayl hajmi chegarasi</th>
+              <td class="us">Pigeon cheklamaydi</td>
+              <td>Telegram: bitta fayl 2&nbsp;GB (Premium’da 4&nbsp;GB). Pochta: taxminan 20–25&nbsp;MB</td>
+              <td>Tarifingizdagi joy hajmi</td>
+              <td>Yo‘q</td>
+              <td>Yo‘q, lekin butun papka ko‘chiriladi</td>
+              <td>Yo‘q</td>
+            </tr>
+            <tr>
+              <th scope="row">Akkaunt kerakmi</th>
+              <td class="us">Yo‘q</td>
+              <td>Ha</td>
+              <td>Ha</td>
+              <td>Ha</td>
+              <td>Yo‘q</td>
+              <td>Yo‘q</td>
+            </tr>
+            <tr>
+              <th scope="row">Begona bulutda nusxa</th>
+              <td class="us">Yo‘q</td>
+              <td>Ha</td>
+              <td>Ha</td>
+              <td>Yo‘q</td>
+              <td>Yo‘q</td>
+              <td>Yo‘q</td>
+            </tr>
+            <tr>
+              <th scope="row">Turli tarmoqlar orasida ishlaydi</th>
+              <td class="us">Ha, routerni sozlamasdan</td>
+              <td>Ha</td>
+              <td>Ha</td>
+              <td>Ha</td>
+              <td>Ha</td>
+              <td>Yo‘q, bitta Wi&#8209;Fi yoki yaqin masofada</td>
+            </tr>
+            <tr>
+              <th scope="row">Boshqa kompyuter o‘chiq bo‘lsa ham ishlaydi</th>
+              <td class="us">Yo‘q, u yoniq bo‘lishi kerak</td>
+              <td>Ha</td>
+              <td>Ha, agar oldin sinxronlangan bo‘lsa</td>
+              <td>Yo‘q</td>
+              <td>Ha, nusxa allaqachon bor</td>
+              <td>Yo‘q</td>
+            </tr>
+            <tr>
+              <th scope="row">Sozlash</th>
+              <td class="us">Ikkalasiga o‘rnatish, 4 so‘z terish</td>
+              <td>Kerak emas, agar allaqachon foydalansangiz</td>
+              <td>O‘rnatish, akkauntga kirish, yuklanishini kutish</td>
+              <td>Ikkalasiga o‘rnatib akkauntga kirish, keyin fayl almashishni sozlash</td>
+              <td>Ikkalasiga o‘rnatish, qurilma ID’larini almashish, papkalarni tanlash, birinchi sinxronlashni kutish</td>
+              <td>AirDrop uchun kerak emas (faqat Apple). LocalSend’ni o‘rnatish kerak</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="better">
+        <h3>Qayerda boshqalar yaxshiroq</h3>
+        <ul>
+          <li><strong>Telegram, pochta, bulutli disklar:</strong> boshqa kompyuteringiz o‘chiq bo‘lsa ham ishlaydi, telefonda ham bor va istalgan tarmoqda tez.</li>
+          <li><strong>Tailscale:</strong> boshqa kompyuteringizga to‘liq kirish, faqat fayllarga emas (istalgan ilova, SSH, masofaviy ish stoli). Imzolangan ilovalar va yillar davomidagi tajriba.</li>
+          <li><strong>Syncthing:</strong> butun papkalarni ikkala kompyuterda doim bir xil saqlaydi, nusxa internet bo‘lmasa ham qo‘lingizda.</li>
+          <li><strong>AirDrop, LocalSend:</strong> ulash shart emas, ikkala qurilma bir xonada bo‘lsa eng tez, telefonlar bilan ham ishlaydi.</li>
+          <li><strong>Pigeon hozircha:</strong> telefon ilovasi yo‘q, beta versiyalar imzolanmagan, firewall bepul oraliq serverga majburlasa sekin.</li>
+        </ul>
+        <p class="src">2026-yil 2-dekabrda har bir mahsulotning ochiq sahifalari va hujjatlari bo‘yicha tekshirildi. Telegram cheklovlari <a href="https://telegram.org/blog/700-million-and-premium" rel="noopener">telegram.org</a>’dan. Xato ko‘rdingizmi? <a href="https://github.com/aliinprod/pigeon/issues" rel="noopener">Bizga yozing</a>.</p>
+      </div>
+    </section>
+
+    <!-- 6. How it works (real app) -->
     <section class="block" id="how" aria-labelledby="how-title">
       <h2 id="how-title" class="kicker">Qanday ishlaydi</h2>
-      <ol class="steps">
-        <li>
-          <span class="num" aria-hidden="true">01</span>
-          <h3>Ish kompyuterida papkani tanlang</h3>
-          <p>Ish kompyuteringizdagi Pigeon faqat siz tanlagan papkalarni ochadi va ulardagi fayllarni o‘zgartirmaydi.</p>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">02</span>
-          <h3>Uydan so‘rang</h3>
-          <p>Uydagi kompyuteringizdagi Pigeon’da o‘sha papkalar ko‘rinadi. Kerakli faylni tanlaysiz.</p>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">03</span>
-          <h3>Fayl to‘g‘ri sizga uchib keladi</h3>
-          <p>Ikki kompyuter to‘g‘ridan-to‘g‘ri, shifrlangan holda bog‘lanadi. Ishxona tarmog‘i yo‘l bermasa, fayl oraliq server orqali keladi, lekin server uning ichini ko‘ra olmaydi.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="block" id="app" aria-labelledby="app-title">
-      <h2 id="app-title" class="kicker">Ilova qanday ko‘rinadi</h2>
       <div class="app-intro">
-        <p class="app-lede">Har bir kompyuter uchun bitta ilova. Istalgan kompyuteringiz papkalarini ochib berishi, fayl olishi yoki ikkalasini qilishi mumkin: Mac, Windows va Linux. Bular Windows ilovasining haqiqiy skrinshotlari (ilova hozircha ingliz tilida).</p>
+        <p class="app-lede">Pigeon’ni ikkala kompyuterga o‘rnating. Biri siz tanlagan papkalarni faqat o‘qish uchun ochib beradi. Ikkinchisi ularni ko‘rib, keraklisini oladi. Ular to‘g‘ridan-to‘g‘ri, boshidan oxirigacha shifrlangan holda ulanadi. Bular Windows ilovasining haqiqiy skrinshotlari (ilova hozircha ingliz tilida); xuddi shu ilova Mac va Linux’da ishlaydi.</p>
       </div>
       <ol class="tour">
         <li class="tour-step">
           <div>
             <span class="num" aria-hidden="true">01</span>
             <h3>Ochib berish, olish yoki ikkalasi</h3>
-            <p>Pigeon’ni ikkala kompyuterga o‘rnating. Birinchi ishga tushirganda bu kompyuter nima qilishini tanlaysiz. Papka tanlamaguningizcha hech narsa ochilmaydi, tanlangan papkalar esa faqat o‘qish uchun ochiladi.</p>
+            <p>Birinchi ishga tushirganda bu kompyuter nima qilishini tanlaysiz. Papka tanlamaguningizcha hech narsa ochilmaydi, tanlangan papkalar esa faqat o‘qish uchun ochiladi.</p>
           </div>
           <figure class="shot">
             <picture>
@@ -116,7 +277,7 @@
         <li class="tour-step">
           <div>
             <span class="num" aria-hidden="true">02</span>
-            <h3>4 so‘zli kod bilan bir marta ulang</h3>
+            <h3>4 so‘z bilan bir marta ulang</h3>
             <p>Papkalarni ochib bergan kompyuter taklif havolasi va 4 so‘zli kodni ko‘rsatadi. Havolani ikkinchi kompyuterga qo‘yasiz va kodni terasiz. Har bir qurilmaning o‘z kaliti bor, uni istalgan payt bekor qilishingiz mumkin.</p>
           </div>
           <figure class="shot">
@@ -168,83 +329,113 @@
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="principles-title">
-      <h2 id="principles-title" class="kicker">Tamoyillar</h2>
-      <ul class="principles">
+    <!-- 7. Made for -->
+    <section class="block" id="for" aria-labelledby="for-title">
+      <h2 id="for-title" class="kicker">Kimlar uchun</h2>
+      <ul class="uses">
         <li>
-          <h3>Fayllaringiz o‘z kompyuteringizda qoladi.</h3>
-          <p>Hech narsa bulutga yuklanmaydi. Uyga faqat siz so‘ragan fayl keladi.</p>
+          <h3>Ikki kompyuteri bor siz uchun.</h3>
+          <p>Stol kompyuteri va noutbuk. Mac va Windows. Uydagisi va doim yoningizdagisi. O‘zingizning kompyuterlaringiz, ikkalasida bitta ilova.</p>
         </li>
         <li>
-          <h3>Faqat siz ocha olasiz.</h3>
-          <p>Fayllar yo‘lda shifrlanadi. Kompyuterlar bir marta ulanadi va bir-birini maxsus kalit orqali taniydi. Port ochish yoki VPN sozlash shart emas.</p>
+          <h3>Frilanserlar va dizaynerlar.</h3>
+          <p>Katta loyiha fayllari studiyadagi kompyuterda turadi. Keraklisini butun papkani oldindan yuklamasdan noutbukka oling.</p>
         </li>
         <li>
-          <h3>Kodi ochiq, ko‘z oldingizda yaratiladi.</h3>
-          <p>Kod <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>’da. Har kuni yangi qadam: nima ishladi, nima buzildi va keyin nima qilinadi.</p>
+          <h3>Talabalar.</h3>
+          <p>Topshiriq uydagi kompyuterda, siz esa kutubxonadasiz. Uyga qaytmasdan, faylni o‘sha yerdan oling.</p>
         </li>
       </ul>
+      <p class="aside-note">Pigeon’ni o‘zingizga tegishli yoki shunday foydalanishga ruxsat berilgan kompyuterlarda ishlating. Ish kompyuterida ish beruvchingizning fayllar bo‘yicha qoidalariga amal qiling.</p>
     </section>
 
+    <!-- 8. Trust -->
+    <section class="block" id="trust" aria-labelledby="trust-title">
+      <h2 id="trust-title" class="kicker">Nega ishonsa bo‘ladi</h2>
+      <ul class="trust">
+        <li>
+          <h3>Kodi ochiq.</h3>
+          <p>Har bir satr <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a>’da ochiq. O‘rnatish fayllari shu koddan GitHub Actions’da, hammaning ko‘z oldida yig‘iladi, SHA&#8209;256 yig‘indilarini o‘zingiz tekshira olasiz.</p>
+        </li>
+        <li>
+          <h3>Boshidan oxirigacha shifrlangan.</h3>
+          <p>QUIC va TLS 1.3, <a href="https://www.iroh.computer/" rel="noopener">iroh</a> orqali. O‘zimiz o‘ylab topgan shifrlash yo‘q. Oraliq server ham faqat shifrlangan baytlarni ko‘radi.</p>
+        </li>
+        <li>
+          <h3>Faqat o‘qish uchun, nazorat sizda.</h3>
+          <p>Faqat siz tanlagan papkalar, hech qachon butun disk emas. Pigeon fayllaringizni o‘zgartirmaydi. Noutbuk yo‘qoldimi? Uni bekor qiling, u uzib qo‘yiladi.</p>
+        </li>
+        <li>
+          <h3>Erta beta, ochiq aytamiz.</h3>
+          <p>Har bir o‘zgarishda 150 ga yaqin avtomatik test, jumladan buzib kirishga urinishlar ishga tushadi. Mustaqil auditdan hali o‘tmagan. Hozircha versiyalar raqamli imzosiz.</p>
+        </li>
+      </ul>
+      <p class="built">Ko‘z oldingizda, kunma-kun yaratilmoqda: nima ishladi, nima buzildi, keyin nima. <a href="https://x.com/aliinprod" rel="noopener">Jarayonni X’da kuzating</a></p>
+    </section>
+
+    <!-- 9. FAQ -->
     <section class="block" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title" class="kicker">Ko‘p so‘raladigan savollar</h2>
       <div class="faq">
         <details>
-          <summary><span class="q">Qaysi kompyuterlarda ishlaydi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>macOS 11 va undan yangisi (Apple Silicon va Intel), Windows 10 va 11 (64-bit) hamda 64-bitli Linux. Ularning istalgani papka ochib berishi, fayl olishi yoki ikkalasini qilishi mumkin. Telefondan fayl so‘rash ham rejada bor: avval Telegram bot orqali, keyin telefon ilovasi orqali.</p>
+          <summary><span class="q">Nega Google Drive yoki Telegram yetarli emas?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Qaysi fayl kerak bo‘lishini oldindan bilsangiz, ular juda qulay. Pigeon esa bilmagan holatingiz uchun: hech narsani oldindan yuklash yoki yuborish kerak emas, akkaunt yo‘q, hech kimning bulutida nusxa qolmaydi va Pigeon fayl hajmini cheklamaydi. Fayl allaqachon Drive’da yoki «Saqlangan xabarlar»da bo‘lsa, o‘shandan foydalaning. Hali boshqa kompyuterda bo‘lsa, Pigeon aynan shu ish uchun.</p>
+        </details>
+        <details>
+          <summary><span class="q">Bu xavfsizmi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Fayllar boshidan oxirigacha shifrlangan holda (QUIC va TLS 1.3) boradi, oradagi hech kim, hatto oraliq server ham ularni o‘qiy olmaydi. Fayl faqat siz bir marta 4 so‘zli kod bilan ulagan qurilmalargina so‘ray oladi va faqat siz tanlagan papkalardan, faqat o‘qish uchun. Har bir fayl yetib kelganda SHA-256 bilan tekshiriladi. Har bir o‘zgarishda 150 ga yaqin avtomatik test ishlaydi: ular orasida ochilgan papkadan tashqaridagi faylga yetib olishning 20 dan ortiq usuli (masalan, <code>../</code>), noto‘g‘ri kalitlar va begonalardan kelgan haddan tashqari katta xabarlar bor. Ulangan qurilma yo‘qolsa, uni bekor qiling, u bir soniya ichida uzib qo‘yiladi. Pigeon hali erta bosqichda va mustaqil auditdan o‘tmagan.</p>
         </details>
         <details>
           <summary><span class="q">O‘rnatayotganda kompyuter nega ogohlantiradi?</span><span class="ind" aria-hidden="true"></span></summary>
           <p>Beta versiya hali raqamli imzolanmagan: buning uchun Apple va Microsoft’ning pullik sertifikatlari kerak, Pigeon’da esa ular hali yo‘q. Shuning uchun macOS va Windows bir marta ogohlantiradi. <a href="download/index.html#first-open">Yuklab olish sahifasida</a> bu ogohlantirishdan qanday o‘tish va fayl aynan biz yig‘gan fayl ekanini SHA-256 orqali qanday tekshirish yozilgan.</p>
         </details>
         <details>
-          <summary><span class="q">Kodi ochiqmi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Ha. Butun kod ochiq: <a href="https://github.com/aliinprod/pigeon" rel="noopener">github.com/aliinprod/pigeon</a>, MIT yoki Apache 2.0 litsenziyasi ostida. O‘rnatish fayllari shu koddan GitHub Actions’da, hammaning ko‘z oldida yig‘iladi.</p>
+          <summary><span class="q">Ishxona tarmog‘i to‘sib qo‘ysa-chi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Pigeon baribir ishlaydi, lekin sekin. Ikkala kompyuter tashqariga ulanadi, shuning uchun routerda hech narsa ochish shart emas. Odatda keyin ular to‘g‘ridan-to‘g‘ri bog‘lanadi: sinovlarimizda ishxonadagi Mac’dan uydagi kompyuterga tezlik 17–21,5 MB/s bo‘ldi. Qattiq firewall to‘g‘ridan-to‘g‘ri yo‘lni to‘sib qo‘ysa, fayllar faqat shifrlangan baytlarni ko‘radigan bepul ommaviy oraliq server orqali o‘tadi, u esa sekin: sinovlarimizda taxminan 0,05 MB/s. Hujjat uchun yetarli, katta video uchun juda sekin. Pigeon har bir uzatish qaysi yo‘l bilan o‘tganini ko‘rsatadi.</p>
         </details>
         <details>
-          <summary><span class="q">Fayllarim istalgan papkada bo‘lishi mumkinmi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Qaysi papkalarni ochishni o‘zingiz tanlaysiz, ulardagi hamma narsa uydan ko‘rinadi. Pigeon hech qachon butun diskingizni ochib bermaydi.</p>
+          <summary><span class="q">Rostdan ham bepulmi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Ha. Beta versiya bepul, akkauntsiz va reklamasiz. Kodi MIT yoki Apache 2.0 litsenziyasi ostida ochiq, uni o‘qishingiz va o‘zingiz yig‘ishingiz mumkin.</p>
         </details>
         <details>
-          <summary><span class="q">Pigeon ish kompyuterimda nima qiladi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>U faqat siz ulagan qurilmalarga javob beradi, so‘ralgan fayl tanlangan papkada ekanini tekshiradi va uni shifrlangan holda yuboradi; fayllaringizni hech qachon o‘zgartirmaydi. Testlarimiz tanlangan papkadan tashqaridagi faylga yetib olishning 20 dan ortiq usulini (masalan, ../) sinab ko‘radi va har bir yangilanish qabul qilinishidan oldin dastur ularning hammasini rad etishi shart.</p>
+          <summary><span class="q">Boshqa kompyuter yoniq turishi kerakmi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Ha, hozircha u yoniq, internetga ulangan va unda Pigeon ishlab turgan bo‘lishi kerak. O‘chiq kompyuterdagi fayllar kerak bo‘lsa, bulutli disk yoki Syncthing yaxshiroq.</p>
         </details>
         <details>
-          <summary><span class="q">Fayllarim bulutga yuklanadimi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Yo‘q. Fayllar ish kompyuteringizda qoladi, sizga faqat so‘ragan faylingiz shifrlangan holda keladi. To‘g‘ridan-to‘g‘ri ulanib bo‘lmasa, fayl bepul ommaviy oraliq server orqali o‘tadi, server esa faqat shifrlangan ma’lumotni ko‘radi. O‘zimizning uzatishlarimizda to‘g‘ridan-to‘g‘ri tezlik 17–21 MB/s, bepul server orqali esa taxminan 0,05 MB/s bo‘ldi. Shuning uchun qattiq himoyalangan ishxona tarmog‘ida katta fayllar hozircha sekin keladi.</p>
+          <summary><span class="q">Qaysi kompyuterlarda ishlaydi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>macOS 11 va undan yangisi (Apple Silicon va Intel), Windows 10 va 11 (64-bit) hamda 64-bitli Linux. Ularning istalgani papka ochib berishi, fayl olishi yoki ikkalasini qilishi mumkin. Telefon hozircha qo‘llab-quvvatlanmaydi.</p>
         </details>
         <details>
-          <summary><span class="q">Fayllarimni kimdir o‘g‘irlab olishi mumkinmi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Fayllar yo‘lda shifrlangan holda (TLS 1.3) boradi, oradagi hech kim, hatto oraliq server ham ularni o‘qiy olmaydi. Fayl so‘ray oladigan yagona qurilmalar siz 4 so‘zli kod bilan bir marta ulagan, har biri o‘z kalitiga ega qurilmalardir; testlarimiz har bir yangilanishda noto‘g‘ri kalit va begonalardan kelgan haddan tashqari katta xabarlar bilan kirib ko‘rishga urinadi. Ulangan qurilmalaringizni qulflab yuring; biror qurilma yo‘qolsa, uni ish kompyuteringizda bekor qiling, u bir soniya ichida uzib qo‘yiladi.</p>
+          <summary><span class="q">Papkalarni ochib bergan kompyuterda Pigeon nima qiladi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>U faqat siz ulagan qurilmalarga javob beradi, so‘ralgan fayl siz ochgan papka ichida ekanini tekshiradi va uni shifrlangan holda yuboradi. Fayllaringizni hech qachon o‘zgartirmaydi va butun diskingizni hech qachon ochmaydi.</p>
         </details>
         <details>
-          <summary><span class="q">Xavfsiz ekanini qayerdan bilasiz?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Har bir yangilanish qabul qilinishidan oldin 150 ga yaqin avtomatik testdan o‘tadi: ular orasida buzib kirishga urinadigan va dasturga minglab tasodifiy ma’lumot yuboradigan testlar bor. Har bir fayl yetib kelganda barmoq izi (SHA-256) bilan tekshiriladi; birorta bayt farq qilsa, fayl qabul qilinmaydi. Loyihada alohida xavfsizlik tahlili (xavflar ro‘yxati va 40 dan ortiq xavfsizlik talabi) bor, har bir yangilanishda zaif kutubxonalar va tasodifan ochilib qolgan maxfiy kalitlar tekshiriladi. Pigeon hali erta bosqichda va mustaqil auditdan o‘tmagan.</p>
-        </details>
-        <details>
-          <summary><span class="q">Ish kompyuterim yoniq turishi kerakmi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Ha, hozircha u yoniq, internetga ulangan va unda Pigeon ishlab turgan bo‘lishi kerak. Keyinroq ustida ishlagan fayllaringizni uyga oldindan yuborib qo‘yish ham rejada bor.</p>
-        </details>
-        <details>
-          <summary><span class="q">Pigeon bepulmi?</span><span class="ind" aria-hidden="true"></span></summary>
-          <p>Ha, beta versiya bepul. Keyingi narxlar hali belgilanmagan.</p>
+          <summary><span class="q">Ish kompyuterimda ishlatsam bo‘ladimi?</span><span class="ind" aria-hidden="true"></span></summary>
+          <p>Faqat ruxsat berilgan bo‘lsa. Ko‘p kompaniyalarda ish fayllarini shaxsiy qurilmalarga ko‘chirish bo‘yicha qoidalar bor, ba’zilari esa tasdiqlanmagan ilovalarni bloklaydi. Pigeon avvalo o‘zingizga tegishli kompyuterlar uchun yaratilgan.</p>
         </details>
       </div>
     </section>
 
-    <section class="block follow" aria-labelledby="follow-title">
-      <p class="series" lang="en">Building Pigeon <span class="logo logo--inline" aria-hidden="true"><img src="../assets/logo.webp" alt=""></span> · Day N</p>
-      <h2 id="follow-title">Pigeon qanday yaratilayotganini kunma-kun kuzating.</h2>
-      <p class="muted">Beta versiya allaqachon haqiqiy fayllarni uzatyapti. Hali xom, lekin ishlaydi.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="download/index.html">Beta versiyani yuklab olish</a>
-        <a class="btn btn--ghost" href="https://x.com/aliinprod" rel="noopener">Jarayonni X’da kuzating</a>
+    <!-- 10. Final CTA -->
+    <section class="block final" aria-labelledby="final-title">
+      <h2 id="final-title">Ikki kompyuteringizda sinab ko‘ring.</h2>
+      <ol class="three">
+        <li><span class="num" aria-hidden="true">1</span>Pigeon’ni ikkalasiga o‘rnating.</li>
+        <li><span class="num" aria-hidden="true">2</span>4 so‘z bilan ulang.</li>
+        <li><span class="num" aria-hidden="true">3</span>Faylingizni oling.</li>
+      </ol>
+      <p class="dl-label" id="dl-label-2">Bepul betani yuklab oling</p>
+      <div class="actions actions--os" role="group" aria-labelledby="dl-label-2">
+        <a class="btn btn--primary" href="download/index.html#macos">macOS</a>
+        <a class="btn btn--primary" href="download/index.html#windows">Windows</a>
+        <a class="btn btn--primary" href="download/index.html#linux">Linux</a>
       </div>
+      <p class="fine">0.1.0 beta versiya · bepul · kodi ochiq. <a href="https://github.com/aliinprod/pigeon/releases/tag/v0.1.0-beta.1" rel="noopener">Reliz haqida</a></p>
     </section>
   </main>
 
   <footer class="foot">
-    <span>© 2026 Pigeon</span>
+    <span>© 2026 Pigeon · Fayllaringiz uyga yo‘lni o‘zi topadi.</span>
     <span class="credits">Muallif: <a href="https://x.com/aliinprod" rel="noopener">@aliinprod</a> <span aria-hidden="true">·</span> <a href="https://github.com/aliinprod/pigeon" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="https://caywriter.pages.dev/" rel="noopener">Portfolio</a></span>
   </footer>
 </body>
