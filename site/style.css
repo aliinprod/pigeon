@@ -318,6 +318,33 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
 .better strong { color: var(--paper); font-weight: 600; }
 .src { margin-top: 20px; color: var(--mist); font-size: 14px; }
 
+/* ---------- Coming next: teams ---------- */
+.next { display: grid; gap: 28px clamp(40px, 6vw, 96px); align-items: start; }
+@media (min-width: 900px) { .next { grid-template-columns: 1fr 1fr; } }
+.next-title { font-size: clamp(34px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.04em; }
+.next-lede {
+  margin-top: 18px; max-width: 30ch;
+  font: 500 clamp(19px, 2.2vw, 24px)/1.4 var(--font-head); letter-spacing: -0.01em;
+  color: var(--text-2);
+}
+.next-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.next-list li {
+  position: relative; padding: 14px 0 14px 28px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(17px, 1.8vw, 19px);
+}
+.next-list li::before { content: ""; position: absolute; left: 0; top: calc(14px + .78em); width: 14px; height: 2px; background: var(--mist); }
+.next-note { margin: 20px 0 24px; color: var(--text-2); max-width: 44ch; }
+.next .fine { max-width: 44ch; }
+.support {
+  margin-top: clamp(40px, 5vw, 56px);
+  display: flex; gap: 12px; align-items: baseline;
+  max-width: 70ch; color: var(--text-2); font-size: 15px;
+}
+.support .dot { flex: none; transform: translateY(-1px); }
+.support strong { color: var(--paper); font-weight: 600; }
+.support a { color: var(--paper); text-underline-offset: 3px; }
+
 /* ---------- Final CTA ---------- */
 .final { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .final h2 { font-size: clamp(34px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.04em; max-width: 14ch; text-wrap: balance; }

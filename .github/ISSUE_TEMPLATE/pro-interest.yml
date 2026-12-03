@@ -1,0 +1,33 @@
+name: "Interest: Pigeon Pro (for one person)"
+description: "Tell us you'd want extras like a faster relay or share links. Not built yet. This issue is public."
+title: "[Pro interest] "
+labels: ["interest:pro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Pigeon Pro is an idea, not a product.** The beta is free and open source. Your answers help us decide which extras, if any, are worth building.
+
+        **This issue is public.** Anyone on the internet can read what you write here, and it stays on GitHub. There are no prices yet, and nothing here signs you up for anything.
+  - type: checkboxes
+    id: features
+    attributes:
+      label: Which extras would you use?
+      options:
+        - label: "A faster relay, for when a firewall blocks the direct path"
+        - label: "Share links, so someone without Pigeon can download one file"
+        - label: "Something else (tell us below)"
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What would you use it for?
+      description: "For example: I get 2 GB videos from my office Mac, and the office firewall forces the slow relay."
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact (optional)
+      description: "Only if you want us to reach you outside GitHub. It will be public. Usually not needed: we reply in this issue."
+    validations:
+      required: false
