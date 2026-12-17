@@ -72,12 +72,12 @@ mod tests {
     #[test]
     fn socket_path_matches_the_plugin_formula() {
         assert_eq!(
-            socket_path("dev.pigeon.app"),
-            PathBuf::from("/tmp/dev_pigeon_app_si.sock")
+            socket_path("app.flypigeon.pigeon"),
+            PathBuf::from("/tmp/app_flypigeon_pigeon_si.sock")
         );
         assert_eq!(socket_path("a-b.c"), PathBuf::from("/tmp/a_b_c_si.sock"));
         let conf: serde_json::Value = serde_json::from_str(TAURI_CONF).unwrap();
-        assert_eq!(conf["identifier"], "dev.pigeon.app");
+        assert_eq!(conf["identifier"], "app.flypigeon.pigeon");
     }
 
     /// The guard copies the plugin's private path formula, so a version
